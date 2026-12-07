@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>פיצה שמש × קוקה-קולה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* VOICE: bold, playful launch pitch. IDEA: replica of the original "white page" deck.
+   PICTURE: brand lockup + numbered day discs. COLOUR: Coca-Cola red headlines on white, Pizza Shemesh black/yellow day markers.
+   TYPE: Heebo (stand-in for Fb Matador). LAYOUT: one stage, slides slide in from the side, builds reveal on click. */
+:root{
+  color-scheme:light;
+  --coke:#F40008;--ink:#050707;--sun:#FCBC21;--paper:#FFFFFF;--ink-2:#4B4848;--mist:#F5F3F2;--line:#E3DFDE;
+  --f:"Heebo","Inter","Arial Hebrew",system-ui,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --t-hero:clamp(3rem,min(8.2vw,14.6vh),10rem);
+  --t-title:clamp(2.75rem,min(6.4vw,11.5vh),7.5rem);
+  --t-term:clamp(1.6rem,min(3vw,5.4vh),3.6rem);
+  --t-body:clamp(1.15rem,min(1.85vw,3.3vh),2.3rem);
+  --t-small:clamp(1rem,min(1.3vw,2.3vh),1.6rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:var(--t-body);line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul,ol{margin:0;padding:0}
+.nw{white-space:nowrap}
+bdi{unicode-bidi:isolate}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* ---------- stage ---------- */
+.deck{position:fixed;inset:0;overflow:clip;background:var(--paper)}
+.progress{position:absolute;top:env(safe-area-inset-top,0px);inset-inline:0;height:4px;z-index:6;background:var(--mist)}
+.progress i{display:block;height:100%;background:var(--coke);transform-origin:right;transform:scaleX(var(--p,0));transition:transform 420ms var(--ease)}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;visibility:hidden;opacity:0;transform:translateX(-4%);
+  transition:opacity 420ms var(--ease),transform 520ms var(--ease),visibility 0s linear 520ms;scrollbar-width:thin}
+.slide.is-active{visibility:visible;opacity:1;transform:none;transition:opacity 420ms var(--ease),transform 520ms var(--ease),visibility 0s}
+.slide.from-prev{transform:translateX(4%)}
+.slide.is-leaving{visibility:visible;opacity:0;transition:opacity 300ms var(--ease),transform 420ms var(--ease),visibility 0s linear 420ms}
+.slide.is-leaving.to-next{transform:translateX(4%)}
+.slide.is-leaving.to-prev{transform:translateX(-4%)}
+.inner{min-height:100%;max-width:1760px;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,56px);
+  padding-block:calc(clamp(40px,8vh,96px) + env(safe-area-inset-top,0px)) calc(clamp(84px,11vh,120px) + env(safe-area-inset-bottom,0px));
+  padding-left:max(var(--gut),clamp(16px,6vw,120px));padding-right:max(max(16px,env(safe-area-inset-right,0px)),clamp(16px,6vw,120px))}
+.inner.top{justify-content:flex-start;padding-top:calc(clamp(40px,9vh,110px) + env(safe-area-inset-top,0px))}
+.inner.top .shead{min-height:calc(var(--t-title)*.95 + var(--t-small)*1.45 + clamp(6px,1.2vh,14px))}
+
+/* entry motion */
+.rv{opacity:0;transform:translateY(14px)}
+.slide.is-active .rv,.slide.is-leaving .rv{opacity:1;transform:none}
+.slide.is-active .rv{transition:opacity 520ms var(--ease) calc(80ms + var(--d,0)*80ms),transform 620ms var(--ease) calc(80ms + var(--d,0)*80ms)}
+/* click builds */
+[data-step]{transition:opacity 480ms var(--ease),transform 560ms var(--ease)}
+[data-step]:not(.on){opacity:0;transform:translateY(16px)}
+
+/* ---------- type ---------- */
+.kicker{color:var(--ink-2);font-weight:500;font-size:var(--t-small)}
+.title{font-weight:900;color:var(--coke);font-size:var(--t-title);line-height:.95;text-wrap:balance}
+.term{font-weight:700;color:var(--coke);font-size:var(--t-term);line-height:1.1}
+.body{font-weight:400;font-size:var(--t-body);max-width:34ch;text-wrap:pretty}
+.shead{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+
+/* ---------- cover ---------- */
+.lock{display:flex;align-items:center;gap:clamp(14px,2.2vw,40px)}
+.logo{flex:none;height:clamp(84px,min(10vw,17vh),196px);aspect-ratio:1;display:grid;place-items:center;text-align:center;border-radius:50%;
+  border:2px dashed #C9C3C1;background:var(--mist);color:var(--ink-2);font-weight:500;font-size:var(--t-small);padding:10px;line-height:1.2}
+.logo.has-img{border:0;background:none;padding:0;border-radius:0}
+.logo.has-img img{width:100%;height:100%;object-fit:contain;display:block}
+.lock .x{font-family:"Inter",sans-serif;font-weight:400;font-size:clamp(1.6rem,min(3vw,5.4vh),3.6rem);line-height:1;color:var(--ink)}
+.hero{font-weight:900;color:var(--coke);font-size:var(--t-hero);line-height:.98;letter-spacing:-.005em}
+.hero span{white-space:nowrap}
+.cover-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);border-top:4px solid var(--coke);padding-top:clamp(18px,3.4vh,40px)}
+.cover-row .sub{font-weight:700;font-size:clamp(1.2rem,min(2vw,3.6vh),2.4rem);line-height:1.3}
+.cover-row .con{font-weight:400;font-size:clamp(1.1rem,min(1.75vw,3.2vh),2.15rem);line-height:1.35}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- goals ---------- */
+.trio{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px)}
+.trio li{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,22px);padding-top:clamp(14px,2.8vh,34px);border-top:2px solid var(--ink)}
+
+/* ---------- mechanism ---------- */
+.mech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.mlist{list-style:none;display:flex;flex-direction:column}
+.mlist li{display:flex;flex-direction:column;gap:6px;padding-block:clamp(14px,2.4vh,26px);border-top:1.5px solid var(--line)}
+.mlist li:first-child{border-top-color:var(--ink)}
+.mlist .body{max-width:40ch}
+.days{list-style:none;display:flex;justify-content:center;gap:clamp(12px,2vw,36px);direction:rtl}
+.day{display:flex;flex-direction:column;align-items:center;gap:12px}
+.disc{width:clamp(76px,min(9vw,16vh),176px);aspect-ratio:1;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 clamp(4px,.45vw,8px) var(--ink),inset 0 0 0 clamp(7px,.75vw,13px) var(--sun);
+  display:grid;place-items:center;color:var(--paper);font-weight:900;font-size:clamp(2.4rem,min(4.4vw,8vh),5.4rem);line-height:1;padding-top:.08em}
+.days[data-step]:not(.on) .day{opacity:0}
+.days .day{transition:opacity 420ms var(--ease) calc(var(--i)*140ms),transform 520ms var(--ease) calc(var(--i)*140ms)}
+.days:not(.on) .day{transform:scale(.9)}
+
+/* ---------- prize ---------- */
+.prize{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.plist{display:flex;flex-direction:column;gap:clamp(20px,3.6vh,44px)}
+.plist > div{display:flex;flex-direction:column;gap:8px}
+.plist .body{max-width:36ch}
+.ph{background:var(--mist);border:2px dashed #C9C3C1;border-radius:20px;display:grid;place-items:center;text-align:center;color:var(--ink-2);font-weight:500;font-size:var(--t-small);padding:24px}
+.ph-prize{width:100%;max-width:520px;aspect-ratio:1;max-height:58vh;justify-self:center}
+.ph-prize.has-img{background:none;border:0;padding:0}
+.ph-prize.has-img{aspect-ratio:auto;height:auto}
+.ph-prize.has-img img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 18px 48px rgba(5,7,7,.16)}
+
+/* ---------- bottom line ---------- */
+.bl{display:flex;flex-direction:column;gap:clamp(16px,3vh,36px)}
+.bl .big{font-weight:900;color:var(--coke);font-size:var(--t-hero);line-height:1}
+.bl .after{font-weight:700;font-size:clamp(1.6rem,min(3.6vw,6.4vh),4.4rem);line-height:1.15}
+
+/* ---------- creative ---------- */
+.cr{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6vh,28px)}
+.cr .shead{align-self:stretch}
+.cr .title bdi{margin-inline-start:.22em}
+.cr-frame{height:min(56vh,640px);aspect-ratio:4/5;max-width:100%}
+.cr-frame.has-img{height:auto;aspect-ratio:auto;background:none;border:0;padding:0}
+.cr-frame.has-img img{display:block;max-height:min(56vh,640px);max-width:100%;width:auto;height:auto;border-radius:14px;box-shadow:0 18px 48px rgba(5,7,7,.14)}
+.cr-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;align-self:stretch}
+.cr-text{max-width:46ch;text-align:start;font-size:clamp(1rem,min(1.45vw,2.6vh),1.75rem);line-height:1.5;white-space:pre-line}
+.cr-text.empty{color:var(--ink-2);background:var(--mist);border:2px dashed #C9C3C1;border-radius:14px;padding:12px 28px;font-weight:500;font-size:var(--t-small)}
+
+/* ---------- corner brand ---------- */
+.brand{position:absolute;z-index:6;top:calc(clamp(18px,3.4vh,36px) + env(safe-area-inset-top,0px));inset-inline-end:max(16px,clamp(16px,2.6vw,48px));display:flex;gap:clamp(6px,.8vw,12px);height:clamp(48px,min(5vw,8.5vh),88px);pointer-events:none;transition:opacity 420ms var(--ease)}
+.brand img{height:100%;width:auto;aspect-ratio:1;display:block}
+.deck.on-cover .brand{opacity:0}
+
+/* ---------- chrome ---------- */
+.chrome{position:absolute;z-index:7;inset-inline:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;
+  padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px),clamp(16px,2.6vw,48px));padding-right:max(16px,env(safe-area-inset-right,0px),clamp(16px,2.6vw,48px));
+  background:linear-gradient(to top,rgba(255,255,255,.96) 60%,rgba(255,255,255,0))}
+.ctrls{display:flex;align-items:center;gap:6px;pointer-events:auto}
+.cb{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);transition:transform 140ms var(--ease),background-color 160ms ease}
+.cb svg{width:17px;height:17px}
+.cb:active{transform:scale(.94)}
+.cb:focus-visible{outline:2px solid var(--coke);outline-offset:2px}
+.cb:disabled{opacity:.3;cursor:default}
+@media (hover:hover) and (pointer:fine){.cb:not(:disabled):hover{background:var(--mist)}}
+.counter{min-width:60px;text-align:center;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.gc{height:clamp(34px,4.6vh,48px);min-width:60px;display:grid;place-items:center;pointer-events:none;color:var(--ink-2);font-family:"Inter",sans-serif;font-weight:800;font-size:.85rem;border:1.5px dashed #C9C3C1;border-radius:8px;padding:0 10px}
+.gc.has-img{border:0;padding:0}
+.gc.has-img img{height:100%;width:auto;display:block}
+
+/* ---------- overview ---------- */
+.overview{position:absolute;inset:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto;transition:opacity 200ms var(--ease)}
+.overview[hidden]{display:block!important;opacity:0;pointer-events:none;visibility:hidden}
+.ov-in{max-width:1100px;margin-inline:auto;padding-block:calc(48px + env(safe-area-inset-top,0px)) 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ov-in h2{font-weight:900;color:var(--coke);font-size:clamp(2.2rem,4vw,3.4rem);line-height:1;margin-bottom:24px}
+.overview ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.overview button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:12px;align-items:baseline;border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--f);font-size:1.15rem;color:var(--ink);background:var(--paper);transition:box-shadow 160ms ease,transform 140ms var(--ease)}
+.overview button:active{transform:scale(.97)}
+.overview button:focus-visible,.overview button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--coke)}
+@media (hover:hover) and (pointer:fine){.overview button:hover{box-shadow:inset 0 0 0 1px var(--coke)}}
+.ov-n{font-family:"Inter",sans-serif;font-weight:800;color:var(--coke);min-width:1.4em;font-variant-numeric:tabular-nums}
+
+/* ---------- narrow ---------- */
+@media (max-width:860px){
+  .cover-row,.trio,.mech,.prize{grid-template-columns:1fr}
+  .trio{gap:22px}
+  .body{max-width:none}
+  .days{justify-content:flex-start}
+  .ph-prize{max-width:360px;justify-self:start}
+  .cr-row{grid-template-columns:1fr}
+  .cr-frame{height:auto;width:100%;max-width:420px}
+}
+@media (max-width:560px){.counter{min-width:48px}}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.is-active,.slide.is-leaving,.slide.from-prev{transform:none!important;transition:opacity 200ms ease,visibility 0s linear 200ms}
+  .slide.is-active{transition:opacity 200ms ease}
+  .rv,[data-step],.days .day{transform:none!important}
+  .progress i{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck" dir="rtl" lang="he">
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <main class="stage" id="stage">
+
+    <!-- 1 · cover -->
+    <section class="slide" data-name="שער" aria-label="שער">
+      <div class="inner">
+        <div class="lock rv" style="--d:0">
+          <span class="sr">פיצה שמש × קוקה-קולה</span>
+          <div class="logo" id="logoPizza">לוגו פיצה שמש</div>
+          <span class="x" aria-hidden="true">×</span>
+          <div class="logo" id="logoCoke">לוגו קוקה-קולה</div>
+        </div>
+        <h1 class="hero rv" style="--d:1"><span>פחית מוקטנת.</span> <span>אתגר גדול.</span> <span>פרס ענק!</span></h1>
+        <div class="cover-row rv" style="--d:2">
+          <p class="sub">פעילות סושיאל משותפת לרגל השקת הפחית החדשה <span class="nw">(<bdi>250</bdi> מ״ל).</span></p>
+          <p class="con">שלושה ימים רצופים, שלושה אתגרים, זוכה אחד במקרר ממותג מלא בפחיות החדשות.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · goals -->
+    <section class="slide" data-name="מטרות" aria-label="מטרות">
+      <div class="inner top">
+        <div class="shead rv" style="--d:0">
+          <p class="kicker">מטרות ומנגנון הפעילות</p>
+          <h2 class="title">מטרות</h2>
+        </div>
+        <ol class="trio">
+          <li data-step="1"><h3 class="term">חשיפה והטמעה</h3><p class="body">פעילות ברשתות החברתיות (אינסטגרם ופייסבוק) שמכירה לקהל את הפחית החדשה ומטמיעה את הנפח החדש, <span class="nw"><bdi>250</bdi> מ״ל.</span></p></li>
+          <li data-step="2"><h3 class="term">חיבור מותגי</h3><p class="body">סינרגיה חווייתית בין פיצה שמש לקוקה-קולה.</p></li>
+          <li data-step="3"><h3 class="term">מעורבות חוזרת</h3><p class="body">שמירה על קשב ועל אינטראקציה מתמשכת של הקהל לאורך שלושה ימים.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · mechanism -->
+    <section class="slide" data-name="מנגנון" aria-label="מנגנון">
+      <div class="inner top">
+        <div class="shead rv" style="--d:0">
+          <p class="kicker">מטרות ומנגנון הפעילות</p>
+          <h2 class="title">מנגנון</h2>
+        </div>
+        <div class="mech">
+          <ol class="mlist">
+            <li data-step="1"><h3 class="term">פלטפורמה</h3><p class="body">עמודי הסושיאל של פיצה שמש.</p></li>
+            <li data-step="2"><h3 class="term">מהלך</h3><p class="body">שלושה ימים של חידות. בכל יום עולה חידה חדשה ומאתגרת.</p></li>
+            <li data-step="3"><h3 class="term">השתתפות</h3><p class="body">הגולשים פותרים את החידה היומית בתגובות.</p></li>
+          </ol>
+          <ol class="days" data-step="2" aria-label="שלושה ימים">
+            <li class="day" style="--i:0"><span class="disc">1</span></li>
+            <li class="day" style="--i:1"><span class="disc">2</span></li>
+            <li class="day" style="--i:2"><span class="disc">3</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · prize -->
+    <section class="slide" data-name="הפרס הגדול" aria-label="הפרס הגדול">
+      <div class="inner top">
+        <div class="shead rv" style="--d:0">
+          <p class="kicker" aria-hidden="true">&nbsp;</p>
+          <h2 class="title">הפרס הגדול</h2>
+        </div>
+        <div class="prize">
+          <div class="plist">
+            <div class="rv" style="--d:1"><h3 class="term">הפרס</h3><p class="body">מיני מקרר ממותג של קוקה-קולה, מלא בפחיות <span class="nw"><bdi>250</bdi> מ״ל</span> החדשות.</p></div>
+            <div data-step="1"><h3 class="term">איך זוכים</h3><p class="body">עוקבים אחרי העמוד של פיצה שמש, מתייגים חבר ועונים על החידה בתגובות. <b>הראשון שעונה נכון זוכה!</b></p></div>
+          </div>
+          <div class="ph ph-prize rv" style="--d:2" id="prizeImg">[תמונת מוצר מקוקה-קולה]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-7 · creatives (filled from CREATIVES in the script) -->
+    <section class="slide" data-name="קריאייטיב 1" aria-label="קריאייטיב 1"><div class="inner top cr" data-cr="0"></div></section>
+    <section class="slide" data-name="קריאייטיב 2" aria-label="קריאייטיב 2"><div class="inner top cr" data-cr="1"></div></section>
+    <section class="slide" data-name="קריאייטיב 3" aria-label="קריאייטיב 3"><div class="inner top cr" data-cr="2"></div></section>
+
+    <!-- 8 · bottom line -->
+    <section class="slide" data-name="השורה התחתונה" aria-label="השורה התחתונה">
+      <div class="inner">
+        <div class="bl">
+          <p class="kicker rv" style="--d:0">השורה התחתונה</p>
+          <p class="big rv" style="--d:1">חוויה של פעם <span class="nw">ב-<bdi>250</bdi> מ״ל.</span></p>
+          <p class="after" data-step="1">כיף, אתגר ופרס שאי אפשר לפספס.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="brand" aria-hidden="true"><img src="pizza.png" alt=""><img src="coke.png" alt=""></div>
+
+  <div class="chrome">
+    <div class="ctrls">
+      <button class="cb" id="prev" type="button" aria-label="השקף הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <button class="cb" id="next" type="button" aria-label="השקף הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="cb" id="ovbtn" type="button" aria-label="כל השקפים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+      <button class="cb" id="fsbtn" type="button" aria-label="מסך מלא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="gc" id="logoGC">GC</div>
+  </div>
+
+  <div class="overview" id="overview" hidden>
+    <div class="ov-in">
+      <h2>כל השקפים</h2>
+      <ol id="ovlist"></ol>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Content slots: put an image file name (published next to the page) or a data: URI in each field.
+   Empty fields keep their placeholder. */
+const LOGOS = { pizza: 'pizza.png', coke: 'coke.png', gc: '' };
+const CREATIVES = [
+  { img: 'creative-1.jpg', text: `רוצים לזכות במיני מקרר של קוקה-קולה?
+במשך 3 ימים יעלו לכאן חידות מגוונות, והראשון שיענה נכונה יזכה במיני מקרר 🥤
+
+והאתגר הראשון שלנו יוצא לדרך!
+מי מכם חושב שהוא יצליח לפתור את משוואת הטעם שלנו?
+שימו לב לכמויות, לגודל הפחיות ולסדר פעולות החשבון 👀
+
+איך משתתפים?
+✅ עוקבים אחרי העמוד של פיצה שמש
+✅ מתייגים חבר בתגובות
+✅ עונים ראשונים על החידה בתגובות 👇🏻
+
+הראשון שיענה נכונה יזכה במיני מקרר של קוקה-קולה!` },
+  { img: 'creative-2.jpg', text: `פעילות בסטורי: "חידון בטעם החיים". 5 שאלות טריוויה בסקר, והראשון שיענה נכון על כל השאלות יזכה בפרס!
+
+1. באיזו שנה הומצאה קוקה-קולה?
+2. באיזו עיר הומצאה קוקה-קולה?
+3. איזו גבינה מזוהה באופן קבוע עם פיצה מרגריטה?
+4. כמה סניפים יש לפיצה שמש?
+5. באיזו שנה הוקמה פיצה שמש?` },
+  { img: 'creative-3.jpg', text: `מי מכם יצליח לפצח את הקוד למיני המקרר ויזכה בו? 🔐
+ארבע שאלות אמריקאיות, ארבע ספרות שמשתלבות לקוד, ומקרר אחד מלא בקוקה-קולה 🥤
+
+איך משתתפים?
+✅ עוקבים אחרי העמוד של פיצה שמש
+✅ מתייגים חבר בתגובות
+✅ עונים ראשונים עם הקוד בתגובות 👇🏻
+
+הראשון שיפצח את הקוד יזכה במיני מקרר של קוקה-קולה!` },
+];
+const PRIZE_IMG = 'prize.jpg';
+
+{
+  const $ = id => document.getElementById(id);
+  const deck = $('deck'), prog = $('prog'), counter = $('counter'), ov = $('overview');
+  const slides = [...document.querySelectorAll('.slide')];
+  const N = slides.length;
+
+  function fill(box, src, alt) {
+    if (!src) return;
+    const im = new Image();
+    im.alt = alt;
+    im.onload = () => { box.textContent = ''; box.classList.add('has-img'); box.appendChild(im); };
+    im.src = src;
+  }
+  fill($('logoPizza'), LOGOS.pizza, 'פיצה שמש');
+  fill($('logoCoke'), LOGOS.coke, 'קוקה-קולה');
+  fill($('logoGC'), LOGOS.gc, 'GC גילי כהן');
+  fill($('prizeImg'), PRIZE_IMG, 'מיני מקרר ממותג של קוקה-קולה');
+
+  // ---- creatives
+  document.querySelectorAll('[data-cr]').forEach(box => {
+    const k = +box.dataset.cr, c = CREATIVES[k] || {};
+    box.innerHTML =
+      '<div class="shead rv" style="--d:0"><p class="kicker" aria-hidden="true">&nbsp;</p><h2 class="title">קריאייטיב&nbsp;<bdi>' + (k + 1) + '</bdi></h2></div>' +
+      '<div class="cr-row"><div class="ph cr-frame rv" style="--d:1">[קריאייטיב יום ' + (k + 1) + ']</div>' +
+      '<p class="cr-text rv" style="--d:2"></p></div>';
+    const frame = box.querySelector('.cr-frame'), txt = box.querySelector('.cr-text');
+    if (c.text && c.text.trim()) txt.textContent = c.text.trim();
+    else { txt.textContent = '[מלל נלווה]'; txt.classList.add('empty'); }
+    fill(frame, c.img, 'קריאייטיב יום ' + (k + 1));
+  });
+
+  // ---- builds
+  const steps = slides.map(s => [...s.querySelectorAll('[data-step]')]);
+  const maxStep = steps.map(list => list.reduce((m, el) => Math.max(m, +el.dataset.step), 0));
+  const shown = new Array(N).fill(0);
+  function setBuild(i, n) {
+    shown[i] = n;
+    steps[i].forEach(el => {
+      const on = +el.dataset.step <= n;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+  }
+
+  // ---- overview list
+  const ovlist = $('ovlist');
+  slides.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button" data-go="' + i + '"><span class="ov-n"><bdi>' + (i + 1) + '</bdi></span><span></span></button>';
+    li.querySelector('span:last-child').textContent = s.dataset.name;
+    ovlist.appendChild(li);
+  });
+
+  let cur = -1;
+  function go(i, build) {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === cur) return;
+    const forward = i > cur;
+    const prev = slides[cur], next = slides[i];
+    if (prev) {
+      prev.classList.remove('is-active', 'to-next', 'to-prev');
+      prev.classList.add('is-leaving', forward ? 'to-next' : 'to-prev');
+      const p = prev;
+      setTimeout(() => { if (!p.classList.contains('is-active')) p.classList.remove('is-leaving', 'to-next', 'to-prev'); }, 460);
+    }
+    setBuild(i, build === 'full' ? maxStep[i] : 0);
+    next.style.transition = 'none';
+    next.classList.remove('is-leaving', 'to-next', 'to-prev');
+    next.classList.toggle('from-prev', !forward && cur !== -1);
+    void next.offsetWidth;
+    next.style.transition = '';
+    next.classList.remove('from-prev');
+    next.classList.add('is-active');
+    next.scrollTop = 0;
+    slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    cur = i;
+    deck.classList.toggle('on-cover', i === 0);
+    prog.style.setProperty('--p', (i + 1) / N);
+    counter.innerHTML = '<bdi dir="ltr">' + (i + 1) + ' / ' + N + '</bdi>';
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === N - 1 && shown[i] >= maxStep[i];
+    ov.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', +b.dataset.go === i));
+    try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
+  }
+  function nextS() {
+    if (shown[cur] < maxStep[cur]) {
+      setBuild(cur, shown[cur] + 1);
+      $('next').disabled = cur === N - 1 && shown[cur] >= maxStep[cur];
+      return;
+    }
+    go(cur + 1);
+  }
+  function prevS() { go(cur - 1, 'full'); }
+
+  function toggleOv(force) {
+    const show = force ?? ov.hidden;
+    ov.hidden = !show;
+    if (show) (ov.querySelector('[aria-current=true]') || ov.querySelector('button'))?.focus();
+  }
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (b) { go(+b.dataset.go); toggleOv(false); }
+    else if (e.target === ov || e.target.classList.contains('ov-in')) toggleOv(false);
+  });
+  function fs() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    } catch (e) {}
+  }
+
+  $('next').addEventListener('click', e => { e.stopPropagation(); nextS(); });
+  $('prev').addEventListener('click', e => { e.stopPropagation(); prevS(); });
+  $('ovbtn').addEventListener('click', e => { e.stopPropagation(); toggleOv(); });
+  $('fsbtn').addEventListener('click', e => { e.stopPropagation(); fs(); });
+
+  // click on the slide: left half moves forward, right half moves back (RTL)
+  $('stage').addEventListener('click', e => {
+    if (e.target.closest('button,a,input')) return;
+    if (String(getSelection?.() || '').length) return;
+    const r = deck.getBoundingClientRect();
+    (e.clientX < r.left + r.width / 2) ? nextS() : prevS();
+  });
+
+  // keyboard: left arrow moves forward (RTL)
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (!ov.hidden && k !== 'Escape' && k.toLowerCase() !== 'g') return;
+    if (['ArrowLeft', 'PageDown', ' ', 'Spacebar'].includes(k)) { e.preventDefault(); nextS(); }
+    else if (k === 'Enter' && !e.target.closest('button')) { e.preventDefault(); nextS(); }
+    else if (['ArrowRight', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prevS(); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(N - 1, 'full'); }
+    else if (k.toLowerCase() === 'f') fs();
+    else if (k.toLowerCase() === 'g' || (k === 'Escape' && !ov.hidden)) toggleOv();
+    else if (/^[1-9]$/.test(k) && +k <= N) go(+k - 1);
+  });
+
+  // swipe: finger moving right goes forward (RTL)
+  let sx = null, sy = null;
+  deck.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  deck.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx > 0 ? nextS : prevS)();
+  }, { passive: true });
+
+  const m = /^#s(\d+)$/.exec(location.hash);
+  go(m ? +m[1] - 1 : 0, m ? 'full' : 0);
+}
+</script>
+</body>
+</html>
