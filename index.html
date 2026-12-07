@@ -138,9 +138,9 @@ bdi{unicode-bidi:isolate}
 .cb:disabled{opacity:.3;cursor:default}
 @media (hover:hover) and (pointer:fine){.cb:not(:disabled):hover{background:var(--mist)}}
 .counter{min-width:60px;text-align:center;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:var(--ink-2)}
-.gc{height:clamp(34px,4.6vh,48px);min-width:60px;display:grid;place-items:center;pointer-events:none;color:var(--ink-2);font-family:"Inter",sans-serif;font-weight:800;font-size:.85rem;border:1.5px dashed #C9C3C1;border-radius:8px;padding:0 10px}
+.gc{height:clamp(42px,6.4vh,68px);min-width:60px;display:grid;place-items:center;pointer-events:none;color:var(--ink-2);font-family:"Inter",sans-serif;font-weight:800;font-size:.85rem;border:1.5px dashed #C9C3C1;border-radius:8px;padding:0 10px}
 .gc.has-img{border:0;padding:0}
-.gc.has-img img{height:100%;width:auto;display:block}
+.gc.has-img img{height:clamp(42px,6.4vh,68px);width:auto;max-width:none;display:block}
 
 /* ---------- overview ---------- */
 .overview{position:absolute;inset:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto;transition:opacity 200ms var(--ease)}
