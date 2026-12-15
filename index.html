@@ -153,6 +153,9 @@ bdi{unicode-bidi:isolate}
 .copy.qs{white-space:normal}
 .copy ol{list-style:none;counter-reset:q;display:grid;gap:6px;margin-top:10px}
 .copy ol li{counter-increment:q;display:flex;gap:10px;align-items:baseline}
+.copy ol .qq{display:block}
+.copy ol .ans{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.84em;color:var(--soft);margin-top:2px}
+.copy ol .ans b{color:var(--sun);font-weight:700}
 .copy ol li::before{content:counter(q);flex:none;display:grid;place-items:center;width:1.6em;aspect-ratio:1;border-radius:50%;background:var(--white);color:var(--red);font-weight:900;font-size:.85em}
 .phones{flex:0 1 auto;display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,1.6vw,28px);perspective:1400px}
 .phones .cv-card{--w:min(32vw,56vh,560px)}
@@ -285,6 +288,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
   .phones .cv-card.story,.phones.n2 .cv-card,.phones.n3 .cv-card{--w:calc((100svh - 150px)*.5625)}
   .phones.n3 .cv-card{--w:min(26vw,calc((100svh - 150px)*.5625))}
 }
+@media (min-width:861px){.copy.qs{font-size:clamp(.82rem,min(1vw,1.75vh),1.1rem);line-height:1.38}.copy.qs ol{gap:4px}}
 </style>
 </head>
 <body>
@@ -344,12 +348,18 @@ const CREATIVES = [
     shots: [{ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'פוסט מזמין לסטורי' }],
     text: `כמה אתם באמת מכירים את עולמות הפיצה וקוקה-קולה? 🍕🥤
 השתתפו בחידון "טעם החיים" בסטורי שלנו ולחצו על התשובה הנכונה.
-מי שיענה נכונה על כל 5 השאלות יזכה במיני מקרר של קוקה-קולה 🥤` },
+הראשון שיענה נכונה על כל 5 השאלות יזכה במיני מקרר של קוקה-קולה 🥤` },
   { name: 'חידון בסטורי', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות בסטורי · חידון 5 שאלות',
     shots: [{ src: 'a/support-reminder.webp', kind: 'story', cap: 'תזכורת לחידה' }, { src: 'a/quiz-intro.webp', kind: 'story', cap: 'סטורי הסבר' }, { src: 'a/quiz-template.webp', kind: 'story', cap: 'טמפלייט לשאלות החידון' }],
-    note: 'בכל סטורי נשאלת שאלה אחת עם 4 אופציות, ואחת מהן נכונה. הזוכה: מי שעונה נכונה על כל 5 השאלות.',
+    note: 'בכל סטורי נשאלת שאלה אחת עם 4 אופציות, ואחת מהן נכונה. הזוכה: הראשון שעונה נכונה על כל 5 השאלות.',
     flow: 'קודם עולה תזכורת לשעה 19:00, אחריה סטורי ההסבר, וכל שאלה עולה על הטמפלייט עם פיצ\'ר החידון של אינסטגרם.',
-    qs: ['באיזו שנה הומצאה קוקה-קולה?', 'באיזו עיר הומצאה קוקה-קולה?', 'איזו גבינה מזוהה באופן קבוע עם פיצה מרגריטה?', 'כמה סניפים יש לפיצה שמש?', 'באיזו שנה הוקמה פיצה שמש?'] },
+    qs: [
+      { q: 'באיזו שנה הומצאה קוקה-קולה?', a: ['1886', '1902', '1920', '1955'] },
+      { q: 'באיזו עיר הומצאה קוקה-קולה?', a: ['ניו יורק', 'אטלנטה', 'שיקגו', 'לוס אנג׳לס'] },
+      { q: 'איזו גבינה מזוהה באופן מסורתי עם פיצה מרגריטה?', a: ['גאודה', 'מוצרלה', 'צ׳דר', 'פטה'] },
+      { q: 'בכמה מ״ל קטנה הפחית החדשה לעומת פחית 330 מ״ל?', a: ['50', '70', '80', '100'] },
+      { q: 'מחלקים 3 פיצות של 8 משולשים ו־8 פחיות קטנות בין 8 חברים. מה יקבל כל חבר?', a: ['2 משולשים ופחית', '3 משולשים ופחית', '4 משולשים ופחית', '3 משולשים ו־2 פחיות'] },
+    ] },
   { name: 'פעילות שלישית', date: '30.12', wd: 'יום רביעי', kicker: 'פעילות שלישית · המציאו את השילוב החדש', label: 'מלל נלווה לפוסט:',
     note: 'המטרה: לתת לעוקבים להמציא פיצה חדשה שמשתלבת בדיוק עם הפחית החדשה של קוקה-קולה. התגובה עם הפיצה המקורית ביותר זוכה.',
     shots: [{ src: 'a/activity-3.webp', kind: 'feed', cap: 'פוסט' }],
@@ -369,7 +379,7 @@ const CREATIVES = [
     text: `הגענו לחידה האחרונה!
 מי מכם שיצליח לפצח את הקוד למיני המקרר יוכל לזכות בו 🎉
 ארבע שאלות אמריקאיות, ארבע ספרות שמשתלבות לקוד ופותחות את המנעול 🥤
-פצחו את הקוד, כתבו לנו בתגובות מה התשובה הנכונה ולמה הכי מגיע לכם לזכות, והתגובה הכי מרגשת תזכה!
+פצחו את הקוד, כתבו לנו בתגובות מה התשובה הנכונה ולמה הכי מגיע לכם לזכות, והתגובה הנכונה והכי מרגשת תזכה!
 
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
@@ -479,7 +489,7 @@ slides.push({ name: 'הפרס', html: `
 CREATIVES.forEach(c => {
   const n = c.shots.length;
   const copy = c.qs
-    ? `<div class="copy qs rv" style="--d:3"><span class="lb">סדר העלייה:</span>${esc(c.flow)}<span class="lb" style="margin-top:14px">השאלות:</span><ol>${c.qs.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`
+    ? `<div class="copy qs rv" style="--d:3"><span class="lb">סדר העלייה:</span>${esc(c.flow)}<span class="lb" style="margin-top:14px">השאלות:</span><ol>${c.qs.map(q => `<li><div><span class="qq">${esc(q.q)}</span><span class="ans">${q.a.map((x, j) => `<span><b>${'אבגד'[j]}.</b> ${esc(x)}</span>`).join('')}</span></div></li>`).join('')}</ol></div>`
     : `<p class="copy rv" style="--d:3">${c.label ? `<span class="lb">${esc(c.label)}</span>` : ''}${esc(c.text.trim())}</p>`;
   slides.push({ name: c.name, html: `
 <div class="inner cr">
