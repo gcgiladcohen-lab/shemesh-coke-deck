@@ -347,7 +347,7 @@ const CREATIVES = [
 הראשון מכם שיענה נכונה יזכה במיני מקרר של קוקה-קולה 🥤` },
   { name: 'חידון בסטורי', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות בסטורי · חידון 5 שאלות',
     shots: [{ src: 'a/support-reminder.webp', kind: 'story', cap: 'תזכורת לחידה' }, { src: 'a/quiz-intro.webp', kind: 'story', cap: 'סטורי הסבר' }, { src: 'a/quiz-template.webp', kind: 'story', cap: 'טמפלייט לשאלות החידון' }],
-    note: 'בכל סטורי נשאלת שאלה אחת עם 4 אופציות, ואחת מהן נכונה. הזוכה: מי שעונה נכון על כל 5 השאלות.',
+    note: 'בכל סטורי נשאלת שאלה אחת עם 4 אופציות, ואחת מהן נכונה. הזוכה: מי שעונה נכונה על כל 5 השאלות.',
     flow: 'קודם עולה תזכורת לשעה 19:00, אחריה סטורי ההסבר, וכל שאלה עולה על הטמפלייט עם פיצ\'ר החידון של אינסטגרם.',
     qs: ['באיזו שנה הומצאה קוקה-קולה?', 'באיזו עיר הומצאה קוקה-קולה?', 'איזו גבינה מזוהה באופן קבוע עם פיצה מרגריטה?', 'כמה סניפים יש לפיצה שמש?', 'באיזו שנה הוקמה פיצה שמש?'] },
   { name: 'פעילות שלישית', date: '30.12', wd: 'יום רביעי', kicker: 'פעילות שלישית · המציאו את השילוב החדש', label: 'מלל נלווה לפוסט:',
@@ -385,7 +385,7 @@ const CREATIVES = [
 ];
 
 const MEDIA = {
-  influencer: [{ k: '', d: '״מיכל הקטנה״ · מעל <bdi dir="ltr">400K</bdi> עוקבים', fb: null, ig: null, t: 20000 }],
+  influencer: [{ k: 'מיכל הקטנה · 400K+ עוקבים', d: 'פעימת סטורי + קבלת מיני מקרר הביתה', fb: null, ig: null, t: 20000 }],
   media: [
     { k: '28.12', d: 'משוואת הטעם · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
     { k: '29.12', d: 'חידון בטעם החיים · פוסט מזמין לסטורי', fb: 1250, ig: 1250, t: 2500 },
@@ -431,7 +431,7 @@ slides.push({ name: 'המהלך במבט אחד', html: `
   <div class="glance">
     <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">28.12 עד 31.12, ועוד יום טיזר ב-27.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
-    <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">של קוקה-קולה.</span></div>
+    <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</span></div>
     <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span><span class="l">תקציב מדיה</span><span class="s">חצי ל״מיכל הקטנה״, חצי לקידום החידות.</span></div>
   </div>
 </div>` });
@@ -469,7 +469,7 @@ slides.push({ name: 'הפרס', html: `
     <div class="shead" style="gap:clamp(16px,3vh,32px)">
       <p class="kicker rv" style="--d:0">הפרס הגדול</p>
       <h2 class="title rv" style="--d:1">מיני מקרר ממותג של קוקה-קולה.</h2>
-      <div class="big7 rv" style="--d:3"><span class="n" data-count="7">7</span><p class="body">מיני מקררים מקוקה-קולה נדרשים לפעילות.</p></div>
+      <div class="big7 rv" style="--d:3"><span class="n" data-count="7">7</span><p class="body">מיני מקררים מקוקה-קולה נדרשים לפעילות: 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</p></div>
     </div>
     <div class="fridge rv" style="--d:1">${phone({ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'מיני מקרר ממותג של קוקה-קולה' })}</div>
   </div>
@@ -500,17 +500,17 @@ slides.push({ name: 'פריסת מדיה', html: `
     <div class="shead rv" style="--d:0"><p class="kicker">פריסת מדיה</p><h2 class="title">סה״כ תקציב הפעילות.</h2></div>
     <div class="total rv" style="--d:1"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span></div>
   </div>
-  <div class="split rv" style="--d:2"><div class="a"><span>קידום הפעילות · ״מיכל הקטנה״</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div></div>
+  <div class="split rv" style="--d:2"><div class="a"><span>קידום הפעילות · פחית קטנה × מיכל הקטנה</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div></div>
   <div class="sheet rv" style="--d:3"><table>
     <thead><tr><th>יום</th><th>פריט</th><th class="v">פייסבוק</th><th class="v">אינסטגרם</th><th class="v">סה״כ</th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="4">קידום הפעילות וחיזוקה יבוצעו על ידי ״מיכל הקטנה״</td><td class="v">${fmt(20000)}</td></tr>
+      <tr class="grp"><td colspan="4">קידום הפעילות · פחית קטנה × מיכל הקטנה</td><td class="v">${fmt(20000)}</td></tr>
       ${rowsHTML(MEDIA.influencer, 20000)}
       <tr class="grp"><td colspan="4">קידום החידות במדיה</td><td class="v">${fmt(20000)}</td></tr>
       ${rowsHTML(MEDIA.media, 20000)}
       <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="v">${fmt(40000)}</td></tr>
     </tbody></table></div>
-  <div class="mnotes rv" style="--d:4"><p><b>לפעילות נדרשים 7 מיני מקררים מקוקה-קולה.</b></p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
+  <div class="mnotes rv" style="--d:4"><p><b>לפעילות נדרשים 7 מיני מקררים מקוקה-קולה:</b> 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
 </div>` });
 
 // close
