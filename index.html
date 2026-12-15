@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>פיצה שמש × קוקה-קולה</title>
+<link rel="icon" href="a/pizza.png">
 <meta name="claude:search" content="מצגת קמפיין סושיאל משותף של פיצה שמש וקוקה-קולה להשקת הפחית החדשה בנפח 250 מ״ל. מציגה את מטרות הפעילות, לוח הזמנים מ-27.12 עד 31.12, הפרס, כל הקריאייטיבים בתוך מסגרות טלפון ופריסת מדיה של 40,000 ₪. עיצוב אדום קוקה-קולה עם בועות, מעברי שקפים ומספרים מונפשים.">
 <style>
 @font-face{font-family:"Matador";src:url(a/matador-regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -81,15 +82,15 @@ bdi{unicode-bidi:isolate}
 .cv-txt{display:flex;flex-direction:column;gap:clamp(18px,3.4vh,40px);flex:1 1 52%}
 .lock{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px)}
 .lock img{height:clamp(64px,min(7vw,12vh),132px);width:auto}
-.lock .x{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(1.4rem,min(2.6vw,4.6vh),3rem);opacity:.8}
+.lock .x{font-family:inherit;font-weight:300;font-size:clamp(1.4rem,min(2.6vw,4.6vh),3rem);opacity:.8}
 .hero{font-weight:900;font-size:var(--t-hero);line-height:.94;letter-spacing:-.01em}
 .hero span{display:block;white-space:nowrap}
 .hero span:nth-child(3){color:var(--sun)}
 .cv-sub{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);padding-top:clamp(14px,2.4vh,26px);border-top:1.5px solid var(--faint)}
 .cv-sub p{font-weight:500;font-size:clamp(1.1rem,min(1.7vw,3vh),2rem);line-height:1.3}
 .can250{flex:none;display:grid;place-items:center;width:clamp(74px,min(7.4vw,13vh),130px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:900;line-height:.9;text-align:center;font-size:clamp(1.5rem,min(2.6vw,4.6vh),2.9rem)}
-.can250 small{display:block;font-size:.42em;font-weight:700}
-.fan{position:relative;flex:1 1 44%;height:min(78vh,760px);display:flex;align-items:center;justify-content:center;perspective:1400px}
+.can250 small{display:block;font-size:max(.42em,12px);font-weight:700}
+.fan{position:relative;flex:1 1 44%;height:min(72vh,760px);display:flex;align-items:center;justify-content:center;perspective:1400px}
 .fan .cv-card{position:relative}
 .fan{gap:clamp(16px,2vw,36px)}
 .fan .p1{--w:min(21vw,54vh,480px);rotate:-3deg}
@@ -102,7 +103,7 @@ bdi{unicode-bidi:isolate}
 /* ---------- glance ---------- */
 .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
 .stat{position:relative;padding:clamp(18px,3vh,34px) clamp(16px,1.8vw,30px);border-radius:24px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px var(--faint);display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.stat .n{font-weight:900;font-size:clamp(3rem,min(6.4vw,11vh),7.4rem);line-height:.9;font-variant-numeric:tabular-nums}
+.stat .n{white-space:nowrap;font-weight:900;font-size:clamp(3rem,min(5.6vw,10vh),6.4rem);line-height:.9;font-variant-numeric:tabular-nums}
 .stat .n small{font-size:.45em;font-weight:700;margin-inline-start:.12em}
 .stat .l{font-weight:700;font-size:var(--t-term);line-height:1.1}
 .stat .s{font-size:var(--t-small);color:var(--soft)}
@@ -123,7 +124,7 @@ bdi{unicode-bidi:isolate}
 .tl .dt{align-self:flex-start;display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(54px,min(5.6vw,8.6vh),84px);aspect-ratio:1;border-radius:50%;background:var(--white);color:var(--red);font-weight:900;font-size:clamp(1rem,min(1.6vw,2.8vh),1.6rem);line-height:1;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
 .tl li.tz .dt{background:var(--ink);color:var(--sun)}
 .tl .wd{font-size:var(--t-small);color:var(--soft);font-weight:500}
-.tl h3{font-weight:900;font-size:clamp(1.15rem,min(1.75vw,3.1vh),2.1rem);line-height:1.08}
+.tl h3{font-weight:900;font-size:clamp(1.15rem,min(1.75vw,3.1vh),2.1rem);line-height:1.08;min-height:2.16em;display:flex;align-items:flex-end}
 .tl .th{display:flex;justify-content:flex-start;align-items:flex-start;height:min(33vh,330px)}
 .tl .th img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -14px rgba(0,0,0,.6)}
 .tl .ty{font-size:var(--t-small);color:var(--soft)}
@@ -157,7 +158,8 @@ bdi{unicode-bidi:isolate}
 .phones .cv-card{--w:min(32vw,56vh,560px)}
 .phones .cv-card.story{--w:min(22vw,39vh,420px)}
 .phones.n2 .cv-card{--w:min(18.5vw,40vh,400px)}
-.phones.n3 .cv-card{--w:min(14vw,38vh,340px)}
+.phones.n3 .cv-card{--w:min(12.5vw,37vh,320px)}
+.phones figure{flex:none}
 .phones figure{display:flex;flex-direction:column;align-items:center;gap:12px}
 .phones figcaption{font-weight:700;font-size:var(--t-small);color:var(--soft);text-align:center}
 .slide.is-active .phones figure{animation:rise 1s var(--ease) both}
@@ -212,7 +214,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
 .cb:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .cb:disabled{opacity:.3;cursor:default}
 @media (hover:hover) and (pointer:fine){.cb:not(:disabled):hover{background:rgba(255,255,255,.22)}}
-.counter{min-width:60px;text-align:center;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:rgba(255,255,255,.8)}
+.counter{min-width:60px;text-align:center;font-family:inherit;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;color:rgba(255,255,255,.8)}
 .gc{height:clamp(40px,6vh,62px);pointer-events:none;opacity:.92}
 .gc img{height:100%;width:auto}
 
@@ -226,7 +228,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
 .overview button:active{transform:scale(.97)}
 .overview button:focus-visible,.overview button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--sun)}
 @media (hover:hover) and (pointer:fine){.overview button:hover{box-shadow:inset 0 0 0 1px var(--sun)}}
-.ov-n{font-family:"Inter",sans-serif;font-weight:800;color:var(--sun);min-width:1.4em;font-variant-numeric:tabular-nums}
+.ov-n{font-family:inherit;font-weight:800;color:var(--sun);min-width:1.4em;font-variant-numeric:tabular-nums}
 
 /* ---------- narrow ---------- */
 @media (max-width:1100px){
@@ -261,6 +263,27 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
   .slide.is-active .fan .cv-card,.slide.is-active .phones figure,.slide.is-active .fridge{animation:none}
   .tl::before,.split div{transition:none}
   .progress i{transition:none}
+}
+
+/* ---------- QA fixes ---------- */
+.split div > span:last-child{white-space:nowrap}
+@media (max-height:900px) and (min-width:861px){.tl .th{height:min(25vh,300px)}.tl h3{font-size:clamp(1.05rem,min(1.6vw,2.9vh),1.9rem)}}
+@media (max-height:820px) and (min-width:861px){.sheet td{padding-block:2px}.split{height:40px}.media .title{font-size:clamp(2rem,7vh,5.4rem)}.total .n{font-size:clamp(2.6rem,9vh,7rem)}.mnotes{gap:2px}}
+@media (max-width:860px){
+  .brand{display:none}
+  .chrome{z-index:21;background:linear-gradient(to top,rgba(58,0,2,.96) 62%,rgba(58,0,2,0))}
+  .tl h3{min-height:0;display:block}
+}
+@media (min-width:600px) and (max-width:860px){.tl li{grid-template-columns:auto minmax(0,1fr) 150px}.tl .th{height:190px}}
+@media (max-width:560px){
+  .sheet table{min-width:0}
+  .sheet th:nth-child(3),.sheet th:nth-child(4),.sheet td:nth-child(3),.sheet td:nth-child(4){display:none}
+  .split{height:auto;flex-direction:column}.split div{padding-block:10px}
+}
+@media (max-width:860px) and (max-height:500px){
+  .phones .cv-card,.fridge .cv-card,.fan .p1{--w:calc((100svh - 150px)*.8)}
+  .phones .cv-card.story,.phones.n2 .cv-card,.phones.n3 .cv-card{--w:calc((100svh - 150px)*.5625)}
+  .phones.n3 .cv-card{--w:min(26vw,calc((100svh - 150px)*.5625))}
 }
 </style>
 </head>
@@ -300,7 +323,7 @@ const POST_ACT = ['עוקבים אחרי פיצה שמש', 'עושים לייק 
 const CREATIVES = [
   { name: 'טיזר 27.12', date: '27.12', wd: 'יום ראשון', kicker: 'טיזר · יום לפני תחילת הפעילות',
     shots: [{ src: 'a/teaser.webp', kind: 'story', cap: 'סטורי' }],
-    text: `יום לפני תחילת הפעילות, ב-27.12, עולה בסטורי טיזר מסקרן 👀
+    text: `יום לפני תחילת הפעילות, ב-27.12, עולה בסטורי טיזר מסקרן. 👀
 
 בסטורי יופיע גם סטיקר ספירה לאחור ⏳ שסופר עד 19:00 למחרת, כך שהגולשים יוכלו להפעיל תזכורת ולא לפספס את תחילת הפעילות.` },
   { name: 'פעילות ראשונה', date: '28.12', wd: 'יום שני', kicker: 'פעילות ראשונה · משוואת הטעם', label: 'מלל נלווה לפוסט:',
@@ -356,13 +379,13 @@ const CREATIVES = [
     shots: [{ src: 'a/support-winner.webp', kind: 'story', cap: 'פרסום זוכה היום' }, { src: 'a/support-next.webp', kind: 'story', cap: 'הפעילות הבאה' }],
     text: `סטוריז שעולים לאורך ימי הפעילות:
 
-🏆 פרסום הזוכה של היום, עם תיוג הזוכה
+🏆 פרסום הזוכה של היום, עם תיוג הזוכה.
 
-⏳ "הפעילות הבאה עולה ממש בקרוב", עם סטיקר טיימר להפעלת התראה` },
+⏳ ״הפעילות הבאה עולה ממש בקרוב״, עם סטיקר טיימר להפעלת התראה.` },
 ];
 
 const MEDIA = {
-  influencer: [{ k: '״מיכל הקטנה״ · מעל <bdi dir="ltr">400K</bdi> עוקבים', d: '', fb: null, ig: null, t: 20000 }],
+  influencer: [{ k: '', d: '״מיכל הקטנה״ · מעל <bdi dir="ltr">400K</bdi> עוקבים', fb: null, ig: null, t: 20000 }],
   media: [
     { k: '28.12', d: 'משוואת הטעם · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
     { k: '29.12', d: 'חידון בטעם החיים · פוסט מזמין לסטורי', fb: 1250, ig: 1250, t: 2500 },
@@ -402,14 +425,14 @@ slides.push({ name: 'שער', brand: false, html: `
 slides.push({ name: 'המהלך במבט אחד', html: `
 <div class="inner">
   <div class="idea">
-    <div class="shead rv" style="--d:0"><p class="kicker">המהלך במבט אחד</p><h2 class="title">ארבעה ימים של חידות,<br>מיני מקרר בכל אתגר.</h2></div>
+    <div class="shead rv" style="--d:0"><p class="kicker">המהלך במבט אחד</p><h2 class="title">ארבעה ימים של חידות,<br>ומיני מקררים של קוקה-קולה בפרס.</h2></div>
     <p class="lead rv" style="--d:1">השקה משותפת לפחית החדשה, בעמודי הסושיאל של פיצה שמש.</p>
   </div>
   <div class="glance">
     <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">28.12 עד 31.12, ועוד יום טיזר ב-27.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
     <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">של קוקה-קולה.</span></div>
-    <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="40000">40,000</span><small>₪</small></span><span class="l">תקציב מדיה</span><span class="s">חצי ל״מיכל הקטנה״, חצי לקידום החידות.</span></div>
+    <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span><span class="l">תקציב מדיה</span><span class="s">חצי ל״מיכל הקטנה״, חצי לקידום החידות.</span></div>
   </div>
 </div>` });
 
@@ -456,7 +479,7 @@ slides.push({ name: 'הפרס', html: `
 CREATIVES.forEach(c => {
   const n = c.shots.length;
   const copy = c.qs
-    ? `<div class="copy qs rv" style="--d:3"><span class="lb">סדר העלייה</span>${esc(c.flow)}<span class="lb" style="margin-top:14px">השאלות:</span><ol>${c.qs.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`
+    ? `<div class="copy qs rv" style="--d:3"><span class="lb">סדר העלייה:</span>${esc(c.flow)}<span class="lb" style="margin-top:14px">השאלות:</span><ol>${c.qs.map(q => `<li>${esc(q)}</li>`).join('')}</ol></div>`
     : `<p class="copy rv" style="--d:3">${c.label ? `<span class="lb">${esc(c.label)}</span>` : ''}${esc(c.text.trim())}</p>`;
   slides.push({ name: c.name, html: `
 <div class="inner cr">
@@ -465,7 +488,7 @@ CREATIVES.forEach(c => {
     ${c.note ? `<p class="note rv" style="--d:2">${esc(c.note)}</p>` : ''}
     ${copy}
   </div>
-  <div class="phones n${n}">${c.shots.map(s => `<figure>${phone({ ...s, capText: s.kind === 'feed' && c.text ? c.text.trim().split('\n').filter(Boolean).slice(0, 3).join(' ') : '' }, '')}<figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>
+  <div class="phones n${n}">${c.shots.map(s => `<figure>${phone(s)}<figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>
 </div>` });
 });
 
@@ -474,14 +497,14 @@ const rowsHTML = (list, max) => list.map(r => `<tr class="${r.sub ? 'sub' : ''}"
 slides.push({ name: 'פריסת מדיה', html: `
 <div class="inner media" style="gap:clamp(12px,2vh,24px)">
   <div class="media-top">
-    <div class="shead rv" style="--d:0"><p class="kicker">פריסת מדיה</p><h2 class="title">סה״כ תקציב הפעילות</h2></div>
+    <div class="shead rv" style="--d:0"><p class="kicker">פריסת מדיה</p><h2 class="title">סה״כ תקציב הפעילות.</h2></div>
     <div class="total rv" style="--d:1"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span></div>
   </div>
   <div class="split rv" style="--d:2"><div class="a"><span>קידום הפעילות · ״מיכל הקטנה״</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div></div>
   <div class="sheet rv" style="--d:3"><table>
     <thead><tr><th>יום</th><th>פריט</th><th class="v">פייסבוק</th><th class="v">אינסטגרם</th><th class="v">סה״כ</th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="4">קידום הפעילות וחיזוקה יבוצע על ידי ״מיכל הקטנה״</td><td class="v">${fmt(20000)}</td></tr>
+      <tr class="grp"><td colspan="4">קידום הפעילות וחיזוקה יבוצעו על ידי ״מיכל הקטנה״</td><td class="v">${fmt(20000)}</td></tr>
       ${rowsHTML(MEDIA.influencer, 20000)}
       <tr class="grp"><td colspan="4">קידום החידות במדיה</td><td class="v">${fmt(20000)}</td></tr>
       ${rowsHTML(MEDIA.media, 20000)}
@@ -520,8 +543,9 @@ function countUp(root) {
   root.querySelectorAll('[data-count]').forEach(el => {
     const to = +el.dataset.count;
     if (reduce) { el.textContent = to.toLocaleString('en-US'); return; }
+    const run = el._run = (el._run || 0) + 1;
     const t0 = performance.now(), dur = to > 100 ? 1600 : 900;
-    const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3; el.textContent = Math.round(to * e).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); };
+    const tick = t => { if (el._run !== run) return; const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3; el.textContent = Math.round(to * e).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); };
     el.textContent = '0'; setTimeout(() => requestAnimationFrame(tick), 350);
   });
 }
@@ -530,6 +554,7 @@ const ovlist = $('ovlist');
 ovlist.innerHTML = slides.map((s, i) => `<li><button type="button" data-go="${i}"><span class="ov-n"><bdi>${i + 1}</bdi></span><span>${esc(s.name)}</span></button></li>`).join('');
 
 let cur = -1;
+const narrow = matchMedia('(max-width:860px)');
 function go(i, build) {
   i = Math.max(0, Math.min(N - 1, i));
   if (i === cur) return;
@@ -540,7 +565,7 @@ function go(i, build) {
     const p = prev;
     setTimeout(() => { if (!p.classList.contains('is-active')) p.classList.remove('is-leaving', 'to-next', 'to-prev'); }, 560);
   }
-  setBuild(i, build === 'full' ? maxStep[i] : 0);
+  setBuild(i, (build === 'full' || narrow.matches) ? maxStep[i] : 0);
   next.style.transition = 'none';
   next.classList.remove('is-leaving', 'to-next', 'to-prev');
   next.classList.toggle('from-prev', !forward && cur !== -1);
@@ -558,6 +583,7 @@ function go(i, build) {
   $('next').disabled = i === N - 1 && shown[i] >= maxStep[i];
   ov.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', +b.dataset.go === i));
   countUp(next);
+  document.dispatchEvent(new Event('deck:go'));
   try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
 }
 function nextS() {
@@ -594,24 +620,28 @@ stage.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
-  if (!ov.hidden && k !== 'Escape' && k.toLowerCase() !== 'g') return;
+  const isG = k.toLowerCase() === 'g' || e.code === 'KeyG', isF = k.toLowerCase() === 'f' || e.code === 'KeyF';
+  if (!ov.hidden && k !== 'Escape' && !isG) return;
   if (['ArrowLeft', 'PageDown', ' ', 'Spacebar'].includes(k)) { e.preventDefault(); nextS(); }
   else if (k === 'Enter' && !e.target.closest('button')) { e.preventDefault(); nextS(); }
   else if (['ArrowRight', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prevS(); }
   else if (k === 'Home') { e.preventDefault(); go(0); }
   else if (k === 'End') { e.preventDefault(); go(N - 1, 'full'); }
-  else if (k.toLowerCase() === 'f') fs();
-  else if (k.toLowerCase() === 'g' || (k === 'Escape' && !ov.hidden)) toggleOv();
+  else if (isF) fs();
+  else if (isG || (k === 'Escape' && !ov.hidden)) toggleOv();
   else if (/^[1-9]$/.test(k) && +k <= N) go(+k - 1);
 });
 let sx = null, sy = null;
 deck.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
 deck.addEventListener('touchend', e => {
   if (sx === null) return;
+  if (e.target.closest && e.target.closest('.sheet')) { sx = null; return; }
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   sx = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx > 0 ? nextS : prevS)();
 }, { passive: true });
+
+addEventListener('hashchange', () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) go(+m[1] - 1, 'full'); });
 
 /* ================= atmosphere: fizz + pointer light + tilt ================= */
 const cv = $('fizz'), ctx = cv.getContext('2d');
@@ -648,7 +678,6 @@ if (!reduce) {
       const px = e.clientX / innerWidth, py = e.clientY / innerHeight;
       glow.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); glow.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
       const s = els[cur]; if (!s) return;
-      s.querySelectorAll('.phones .tilt').forEach(p => { p.style.transform = `rotateY(${((.5 - px) * 10).toFixed(2)}deg) rotateX(${((py - .5) * 6).toFixed(2)}deg)`; });
     });
   }
 }
@@ -675,7 +704,7 @@ go(m ? +m[1] - 1 : 0, m ? 'full' : 0);
     lens.style.transform = `translate(${e.clientX - L}px,${e.clientY - L}px)`;
     lens.classList.add('on');
   }, { passive: true });
-  document.addEventListener('pointerleave', off); window.addEventListener('blur', off);
+  document.documentElement.addEventListener('mouseleave', off); window.addEventListener('blur', off); document.addEventListener('deck:go', off);
 })();
 </script>
 </body>
