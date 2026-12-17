@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>פיצה שמש × קוקה-קולה</title>
 <link rel="icon" href="a/pizza.png">
-<meta name="claude:search" content="מצגת קמפיין סושיאל משותף של פיצה שמש וקוקה-קולה להשקת הפחית החדשה בנפח 250 מ״ל. מציגה את מטרות הפעילות, לוח הזמנים מ-27.12 עד 31.12, הפרס, כל הקריאייטיבים בתוך מסגרות טלפון ופריסת מדיה של 40,000 ₪. עיצוב אדום קוקה-קולה עם בועות, מעברי שקפים ומספרים מונפשים.">
+<meta name="claude:search" content="מצגת קמפיין סושיאל משותף של פיצה שמש וקוקה-קולה להשקת הפחית החדשה בנפח 250 מ״ל. מציגה את מטרות הפעילות, לוח הזמנים מ-27.12 עד 31.12, הפרס, כל הקריאייטיבים בתוך מסגרות טלפון ופריסת מדיה של 20,000 ₪ כולל דיוור וואטסאפ. עיצוב אדום קוקה-קולה עם בועות, מעברי שקפים ומספרים מונפשים.">
 <style>
 @font-face{font-family:"Matador";src:url(a/matador-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Matador";src:url(a/matador-medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -117,7 +117,7 @@ bdi{unicode-bidi:isolate}
 .goals svg{width:clamp(44px,4vw,64px);height:auto;stroke:var(--sun);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- timeline ---------- */
-.tl{position:relative;list-style:none;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vw,24px)}
+.tl{position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.3vw,24px)}
 .tl::before{content:"";position:absolute;top:clamp(26px,4.2vh,40px);inset-inline:2%;height:2px;background:linear-gradient(to left,var(--sun),rgba(252,188,33,.25));transform-origin:right;transform:scaleX(0);transition:transform 1.6s var(--ease) .3s}
 .slide.is-active .tl::before{transform:scaleX(1)}
 .tl li{position:relative;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
@@ -125,7 +125,7 @@ bdi{unicode-bidi:isolate}
 .tl li.tz .dt{background:var(--ink);color:var(--sun)}
 .tl .wd{font-size:var(--t-small);color:var(--soft);font-weight:500}
 .tl h3{font-weight:900;font-size:clamp(1.15rem,min(1.75vw,3.1vh),2.1rem);line-height:1.08;min-height:2.16em;display:flex;align-items:flex-end}
-.tl .th{display:flex;justify-content:flex-start;align-items:flex-start;gap:clamp(6px,.7vw,12px);height:min(33vh,330px)}
+.tl .th{display:flex;justify-content:flex-start;align-items:flex-start;height:min(26vh,280px)}
 .tl .th img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -14px rgba(0,0,0,.6)}
 .tl .ty{font-size:var(--t-small);color:var(--soft)}
 .along{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px var(--faint);font-size:var(--t-small);color:var(--soft)}
@@ -269,49 +269,20 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
 }
 
 
-/* ---------- michal story card ---------- */
-.mstory{position:relative;flex:none;height:100%;aspect-ratio:9/16;container-type:size;border-radius:12px;overflow:hidden;color:#fff;
-  background:radial-gradient(120% 70% at 70% 10%,#ff3b3b 0%,#e00012 38%,#8f0009 100%);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 18px 40px -14px rgba(0,0,0,.6);text-align:center}
-.mstory::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,rgba(255,255,255,.18) 0 1.2cqh,transparent 1.3cqh),radial-gradient(circle at 78% 82%,rgba(255,255,255,.14) 0 .8cqh,transparent .9cqh),radial-gradient(circle at 60% 30%,rgba(255,255,255,.12) 0 .6cqh,transparent .7cqh),radial-gradient(circle at 30% 22%,rgba(255,255,255,.1) 0 1cqh,transparent 1.1cqh)}
-.ms-bars{position:absolute;top:3cqh;inset-inline:6cqw;display:flex;gap:2cqw}.ms-bars i{flex:1;height:.6cqh;min-height:2px;border-radius:2px;background:rgba(255,255,255,.45)}.ms-bars i:first-child{background:#fff}
-.ms-who{position:absolute;top:6cqh;inset-inline-start:6cqw;display:flex;align-items:center;gap:3cqw;font-weight:700;font-size:4.2cqh;white-space:nowrap}
-.ms-av{display:grid;place-items:center;width:9cqh;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--red);font-weight:900;font-size:4.6cqh;box-shadow:0 0 0 .5cqh #fff,0 0 0 1cqh #E1306C}
-.ms-mid{position:absolute;inset:26cqh 6cqw auto;display:flex;flex-direction:column;align-items:center;gap:3cqh}
-.ms-k{background:var(--sun);color:var(--ink);font-weight:900;font-size:5cqh;padding:.8cqh 4cqw;border-radius:99px}
-.ms-t{font-weight:900;font-size:9cqh;line-height:.98}
-.ms-f{font-weight:700;font-size:4.4cqh;opacity:.9}
-.ms-logos{position:absolute;bottom:6cqh;inset-inline:0;display:flex;justify-content:center;gap:3cqw}.ms-logos img{height:11cqh;width:auto}
-/* ---------- brief slide ---------- */
-.brief{flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,5vw,100px)}
-.bf-side{flex:0 1 980px;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,26px)}
-.brief .title{font-size:clamp(2rem,min(4.4vw,7.6vh),5.2rem)}
-.bf-meta{display:flex;flex-wrap:wrap;gap:8px 12px}
-.bf-meta span{padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px var(--faint);font-size:var(--t-small)}
-.bf-meta b{color:var(--sun)}
-.bf-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,24px)}
-.bf-card{padding:clamp(14px,2.2vh,26px) clamp(16px,1.6vw,28px);border-radius:20px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px var(--faint);font-size:var(--t-small);line-height:1.45;color:var(--soft);display:flex;flex-direction:column;gap:clamp(6px,1vh,10px)}
-.bf-card h3{color:#fff;font-weight:900;font-size:var(--t-term);line-height:1.08}
-.bf-n{color:var(--sun);font-weight:700}
-.bf-card blockquote{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--sun);color:#fff;font-weight:700}
-.bf-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-.bf-card li{padding-inline-start:16px;position:relative}.bf-card li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--sun)}
-.bf-card li b{color:#fff}
-.bf-cta{padding:clamp(12px,2vh,18px) clamp(14px,1.4vw,22px);border-radius:16px;background:var(--sun);color:var(--ink);font-weight:700;font-size:var(--t-small);line-height:1.45}
-.bf-cta .lb{display:block;font-weight:900;margin-bottom:2px}
-.bf-vis{flex:none;height:min(66vh,640px)}
-.slide.is-active .bf-vis{animation:rise 1s var(--ease) both}
-@media (max-height:820px) and (min-width:861px){.bf-card{line-height:1.35}.bf-vis{height:min(58vh,520px)}}
-@media (max-width:1100px) and (min-width:861px){.bf-vis{height:min(52vh,480px)}}
-@media (max-width:860px){
-  .brief{flex-direction:column;align-items:stretch}
-  .bf-parts{grid-template-columns:1fr}
-  .bf-vis{order:2;height:min(110vw,460px);align-self:center}
-  .tl li.two{grid-template-columns:auto minmax(0,1fr) 160px}
-}
-@media (min-width:600px) and (max-width:860px){.tl li.two{grid-template-columns:auto minmax(0,1fr) 280px}}
+
+/* ---------- whatsapp mailing ---------- */
+.tl .ty .wa{display:flex;align-items:center;gap:6px;margin-top:4px;color:#7CF0A4;font-weight:700;font-size:.92em}
+.wa svg{flex:none;width:1.1em;height:1.1em;fill:#25D366}
+.alongs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}
+.alongs .along{align-items:flex-start;padding:12px 18px;line-height:1.35;display:block}
+@media (max-width:860px){.alongs{grid-template-columns:1fr}}
+.along.wa-row{background:rgba(37,211,102,.14);box-shadow:inset 0 0 0 1px rgba(37,211,102,.45)}
+.along.wa-row b{color:#7CF0A4}
+.split .a{flex:1.6}
+@media (max-height:900px) and (min-width:861px){.alongs .along{padding:10px 18px}}
 /* ---------- QA fixes ---------- */
 .split div > span:last-child{white-space:nowrap}
-@media (max-height:900px) and (min-width:861px){.tl .th{height:min(25vh,300px)}.tl h3{font-size:clamp(1.05rem,min(1.6vw,2.9vh),1.9rem)}}
+@media (max-height:900px) and (min-width:861px){.tl .th{height:min(22vh,260px)}.tl h3{font-size:clamp(1.05rem,min(1.6vw,2.9vh),1.9rem)}}
 @media (max-height:820px) and (min-width:861px){.sheet td{padding-block:2px}.split{height:40px}.media .title{font-size:clamp(2rem,7vh,5.4rem)}.total .n{font-size:clamp(2.6rem,9vh,7rem)}.mnotes{gap:2px}}
 @media (max-width:860px){
   .brand{display:none}
@@ -436,7 +407,6 @@ const CREATIVES = [
 ];
 
 const MEDIA = {
-  influencer: [{ k: 'מיכל הקטנה · 400K+ עוקבים', d: 'פעימת סטורי + קבלת מיני מקרר הביתה', fb: null, ig: null, t: 20000 }],
   media: [
     { k: '28.12', d: 'משוואת הטעם · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
     { k: '29.12', d: 'חידון בטעם החיים · פוסט מזמין לסטורי', fb: 1250, ig: 1250, t: 2500 },
@@ -453,9 +423,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const fmt = n => n == null ? '—' : '<bdi>' + n.toLocaleString('en-US') + '</bdi> ₪';
 const ICONS = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.4A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4L3 11l7 2 2 7z"/></svg><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
-function mstory(cls = '') {
-  return `<div class="mstory ${cls}" role="img" aria-label="פעימת סטורי של מיכל הקטנה"><div class="ms-bars"><i></i><i></i><i></i></div><div class="ms-who"><span class="ms-av">מ</span>מיכל הקטנה</div><div class="ms-mid"><span class="ms-k">פעימת סטורי</span><span class="ms-t">פחית קטנה<br>× מיכל הקטנה</span><span class="ms-f"><bdi dir="ltr">400K+</bdi> עוקבים</span></div><div class="ms-logos"><img src="a/pizza.png" alt="" class="pz"><img src="a/coke.png" alt=""></div></div>`;
-}
 function phone(s, cls = '') {
   return `<div class="cv-card ${s.kind} zoomable ${cls}"><img src="${s.src}" alt="${esc(s.cap || '')}" loading="lazy" width="1080" height="${s.kind === 'story' ? 1920 : 1350}"></div>`;
 }
@@ -485,8 +452,8 @@ slides.push({ name: 'המהלך במבט אחד', html: `
   <div class="glance">
     <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">28.12 עד 31.12, ועוד יום טיזר ב-27.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
-    <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</span></div>
-    <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span><span class="l">תקציב מדיה</span><span class="s">חצי ל״מיכל הקטנה״, חצי לקידום החידות.</span></div>
+    <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</span></div>
+    <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span><span class="l">תקציב הפעילות</span><span class="s">קידום החידות במדיה, כולל דיוור וואטסאפ ל-<bdi>60,000</bdi> חברי מועדון.</span></div>
   </div>
 </div>` });
 
@@ -502,18 +469,19 @@ slides.push({ name: 'מטרות', html: `
 </div>` });
 
 // 4 timeline
+const WA = '<span class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>+ דיוור וואטסאפ למועדון</span>';
 const TL = [
   { d: '27.12', wd: 'ראשון', h: 'טיזר', ty: 'סטורי עם ספירה לאחור', img: 'a/teaser.webp', tz: 1 },
-  { d: '28.12', wd: 'שני', h: 'משוואת הטעם', ty: 'פוסט פיד + פעימת סטורי של מיכל הקטנה', img: 'a/activity-1.webp', extra: 1 },
-  { d: '29.12', wd: 'שלישי', h: 'חידון בטעם החיים', ty: 'פוסט מזמין + 5 שאלות בסטורי', img: 'a/activity-2-post.webp' },
-  { d: '30.12', wd: 'רביעי', h: 'המציאו את השילוב החדש', ty: 'פוסט פיד', img: 'a/activity-3.webp' },
-  { d: '31.12', wd: 'חמישי', h: 'פיצוח הקוד למקרר', ty: 'פוסט פיד', img: 'a/activity-4.webp' },
+  { d: '28.12', wd: 'שני', h: 'משוואת הטעם', ty: 'פוסט פיד', img: 'a/activity-1.webp', wa: 1 },
+  { d: '29.12', wd: 'שלישי', h: 'חידון בטעם החיים', ty: 'פוסט מזמין + 5 שאלות בסטורי', img: 'a/activity-2-post.webp', wa: 1 },
+  { d: '30.12', wd: 'רביעי', h: 'המציאו את השילוב החדש', ty: 'פוסט פיד', img: 'a/activity-3.webp', wa: 1 },
+  { d: '31.12', wd: 'חמישי', h: 'פיצוח הקוד למקרר', ty: 'פוסט פיד', img: 'a/activity-4.webp', wa: 1 },
 ];
 slides.push({ name: 'לוח הזמנים', html: `
 <div class="inner">
   <div class="shead rv" style="--d:0"><p class="kicker">לוח הזמנים</p><h2 class="title"><bdi>27.12</bdi> עד <bdi>31.12</bdi>.</h2></div>
-  <ol class="tl">${TL.map((t, i) => `<li class="${t.tz ? 'tz' : ''}${t.extra ? ' two' : ''}" data-step="${i + 1}"><span class="dt"><bdi>${t.d}</bdi></span><span class="wd">יום ${t.wd}</span><h3>${t.h}</h3><div class="th zoomable"><img src="${t.img}" alt="${esc(t.h)}" width="1080" height="${/teaser|support|quiz/.test(t.img) ? 1920 : 1350}">${t.extra ? mstory('sm') : ''}</div><span class="ty">${t.ty}</span></li>`).join('')}</ol>
-  <p class="along rv" style="--d:2"><b>לאורך כל הימים:</b> סטוריז ליווי עם הזוכה של היום ותזכורת לפעילות הבאה.</p>
+  <ol class="tl">${TL.map((t, i) => `<li class="${t.tz ? 'tz' : ''}" data-step="${i + 1}"><span class="dt"><bdi>${t.d}</bdi></span><span class="wd">יום ${t.wd}</span><h3>${t.h}</h3><div class="th zoomable"><img src="${t.img}" alt="${esc(t.h)}" width="1080" height="${/teaser|support|quiz/.test(t.img) ? 1920 : 1350}"></div><span class="ty">${t.ty}${t.wa ? WA : ''}</span></li>`).join('')}</ol>
+  <div class="alongs rv" style="--d:2"><p class="along wa-row"><b>דיוור וואטסאפ:</b> 4 פעימות, אחת בכל יום חידה, למועדון הלקוחות (<bdi>60,000</bdi>&nbsp;חברים).</p><p class="along"><b>לאורך כל הימים:</b> סטוריז ליווי עם הזוכה של היום ותזכורת לפעילות הבאה.</p></div>
 </div>` });
 
 // 5 prize
@@ -523,34 +491,15 @@ slides.push({ name: 'הפרס', html: `
     <div class="shead" style="gap:clamp(16px,3vh,32px)">
       <p class="kicker rv" style="--d:0">הפרס הגדול</p>
       <h2 class="title rv" style="--d:1">מיני מקרר ממותג של קוקה-קולה.</h2>
-      <div class="big7 rv" style="--d:3"><span class="n" data-count="7">7</span><p class="body">מיני מקררים מקוקה-קולה נדרשים לפעילות: 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</p></div>
+      <div class="big7 rv" style="--d:3"><span class="n" data-count="7">7</span><p class="body">מיני מקררים מקוקה-קולה נדרשים לפעילות: 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</p></div>
     </div>
     <div class="fridge rv" style="--d:1">${phone({ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'מיני מקרר ממותג של קוקה-קולה' })}</div>
   </div>
 </div>` });
 
 // creatives
-CREATIVES.forEach((c, ci) => {
-  if (ci === 1) {
-slides.push({ name: 'בריף מיכל הקטנה', html: `
-<div class="inner brief">
-  <div class="bf-side">
-    <div class="shead rv" style="--d:0"><p class="kicker">בריף למשפיענית · פעימת סטורי</p><h2 class="title">פחית קטנה × מיכל הקטנה: בריף לסטורי</h2></div>
-    <div class="bf-meta rv" style="--d:1"><span><b>מיכל הקטנה</b> · <bdi dir="ltr">400K+</bdi> עוקבים באינסטגרם</span><span><b>תוצר:</b> פעימת סטורי באינסטגרם + קבלת מיני מקרר הביתה</span></div>
-    <div class="bf-parts">
-      <div class="bf-card rv" style="--d:2"><p class="bf-n">חלק 1</p><h3>אנבוקסינג בבית, מיכל מקבלת מיני מקרר הביתה</h3>
-        <p>שליח מגיע לבית של מיכל עם מיני מקרר ממותג של קוקה-קולה, מלא בפחיות החדשות (<bdi>250</bdi> מ״ל). מיכל פותחת אותו מול המצלמה, מוציאה פחית מוקטנת ומתלהבת מהגודל ומהעיצוב.</p>
-        <blockquote>״תראו מה הגיע אליי, מיני מקרר של קוקה-קולה מלא בפחיות המוקטנות!״</blockquote>
-        <p>מציגה את הפרס השווה מקרוב: מקרר מלא בפחיות המוקטנות (<bdi>250</bdi> מ״ל).</p></div>
-      <div class="bf-card rv" style="--d:3"><p class="bf-n">באותה פעימה</p><h3>מיכל משתפת על הפעילות</h3>
-        <p>מיכל מספרת לעוקבים שפיצה שמש וקוקה-קולה יוצאות בפעילות, ושגם הם יכולים לזכות במקרר כמו שלה.</p>
-        <ul><li><b><bdi>4</bdi> ימים של חידות ואתגרים</b>, <bdi>28.12–31.12</bdi>, בעמוד של פיצה שמש.</li><li>בכל יום מחכה לזוכה מיני מקרר מלא בפחיות של קוקה-קולה!</li></ul></div>
-    </div>
-    <div class="bf-cta rv" style="--d:4"><span class="lb">קריאה לפעולה עיקרית:</span>״רוצו לעקוב אחרי פיצה שמש להשתתף בפעילות ותפעילו התראות, שלא תפספסו סיכוי לזכות!״ <span class="nw">+ תיוג העמוד של שמש.</span></div>
-  </div>
-  <div class="bf-vis rv" style="--d:1">${mstory('lg')}</div>
-</div>` });
-  }
+CREATIVES.forEach(c => {
+
   const n = c.shots.length;
   const copy = c.qs
     ? `<div class="copy qs rv" style="--d:3"><span class="lb">סדר העלייה:</span>${esc(c.flow)}<span class="lb" style="margin-top:14px">השאלות:</span><ol>${c.qs.map(q => `<li><div><span class="qq">${esc(q.q)}</span><span class="ans">${q.a.map((x, j) => `<span><b>${'אבגד'[j]}.</b> ${esc(x)}</span>`).join('')}</span></div></li>`).join('')}</ol></div>`
@@ -572,19 +521,19 @@ slides.push({ name: 'פריסת מדיה', html: `
 <div class="inner media" style="gap:clamp(12px,2vh,24px)">
   <div class="media-top">
     <div class="shead rv" style="--d:0"><p class="kicker">פריסת מדיה</p><h2 class="title">סה״כ תקציב הפעילות.</h2></div>
-    <div class="total rv" style="--d:1"><span class="n"><span data-count="40000">40,000</span> <small>₪</small></span></div>
+    <div class="total rv" style="--d:1"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span></div>
   </div>
-  <div class="split rv" style="--d:2"><div class="a"><span>קידום הפעילות · פחית קטנה × מיכל הקטנה</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div></div>
+  <div class="split rv" style="--d:2"><div class="a"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>דיוור וואטסאפ · <bdi>60,000</bdi> חברי מועדון</span><span>כלול</span></div></div>
   <div class="sheet rv" style="--d:3"><table>
     <thead><tr><th>יום</th><th>פריט</th><th class="v">פייסבוק</th><th class="v">אינסטגרם</th><th class="v">סה״כ</th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="4">קידום הפעילות · פחית קטנה × מיכל הקטנה</td><td class="v">${fmt(20000)}</td></tr>
-      ${rowsHTML(MEDIA.influencer, 20000)}
       <tr class="grp"><td colspan="4">קידום החידות במדיה</td><td class="v">${fmt(20000)}</td></tr>
       ${rowsHTML(MEDIA.media, 20000)}
-      <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="v">${fmt(40000)}</td></tr>
+      <tr class="grp"><td colspan="4">דיוור וואטסאפ לרשימת התפוצה</td><td class="v">כלול</td></tr>
+      <tr><td class="k"><bdi>28.12–31.12</bdi></td><td>4 פעימות דיוור, אחת לכל יום חידה · מועדון הלקוחות, <bdi>60,000</bdi> חברים</td><td class="v">—</td><td class="v">—</td><td class="v">כלול</td></tr>
+      <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="v">${fmt(20000)}</td></tr>
     </tbody></table></div>
-  <div class="mnotes rv" style="--d:4"><p><b>לפעילות נדרשים 7 מיני מקררים מקוקה-קולה מלאים בפחיות:</b> 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים ול״מיכל הקטנה״.</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
+  <div class="mnotes rv" style="--d:4"><p><b>לפעילות נדרשים 7 מיני מקררים מקוקה-קולה מלאים בפחיות:</b> 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
 </div>` });
 
 // close
