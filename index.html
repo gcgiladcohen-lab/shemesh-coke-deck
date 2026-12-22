@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>פיצה שמש × קוקה-קולה</title>
 <link rel="icon" href="a/pizza.png">
-<meta name="claude:search" content="מצגת קמפיין סושיאל משותף של פיצה שמש וקוקה-קולה להשקת הפחית החדשה בנפח 250 מ״ל. מציגה את מטרות הפעילות, לוח הזמנים מ-27.12 עד 31.12, הפרס, כל הקריאייטיבים בתוך מסגרות טלפון ופריסת מדיה של 20,000 ₪ כולל דיוור וואטסאפ. עיצוב אדום קוקה-קולה עם בועות, מעברי שקפים ומספרים מונפשים.">
+<meta name="claude:search" content="מצגת קמפיין סושיאל משותף של פיצה שמש וקוקה-קולה להשקת הפחית החדשה בנפח 250 מ״ל. מציגה את מטרות הפעילות, לוח הזמנים מ-26.12 עד 30.12, הפרס וכל הקריאייטיבים בתוך מסגרות טלפון. עיצוב אדום קוקה-קולה עם בועות, מעברי שקפים ומספרים מונפשים.">
 <style>
 @font-face{font-family:"Matador";src:url(a/matador-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Matador";src:url(a/matador-medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -300,7 +300,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
   .phones .cv-card.story,.phones.n2 .cv-card,.phones.n3 .cv-card{--w:calc((100svh - 150px)*.5625)}
   .phones.n3 .cv-card{--w:min(26vw,calc((100svh - 150px)*.5625))}
 }
-@media (min-width:861px) and (min-aspect-ratio:3/2){.copy:not(.qs){font-size:clamp(.82rem,min(1.05vw,1.85vh),1.4rem);line-height:1.42;padding-block:clamp(12px,1.9vh,24px)}}
+@media (min-width:861px) and (min-aspect-ratio:3/2){.cr-side .copy,.cr-side .note{max-width:none}.copy:not(.qs){font-size:clamp(.82rem,min(1.05vw,1.85vh),1.4rem);line-height:1.42;padding-block:clamp(12px,1.9vh,24px)}}
 @media (min-width:861px){.copy.qs{font-size:clamp(.82rem,min(1vw,1.75vh),1.1rem);line-height:1.38}.copy.qs ol{gap:4px}}
 </style>
 </head>
@@ -338,12 +338,12 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
 const POST_ACT = ['עוקבים אחרי פיצה שמש', 'עושים לייק על הפוסט', 'מתייגים חבר שתרצו להיפגש איתו לפיצה וקולה'];
 
 const CREATIVES = [
-  { name: 'טיזר 27.12', date: '27.12', wd: 'יום ראשון', kicker: 'טיזר · יום לפני תחילת הפעילות',
+  { name: 'טיזר 26.12', date: '26.12', wd: 'מוצאי שבת', kicker: 'טיזר · יום לפני תחילת הפעילות',
     shots: [{ src: 'a/teaser.webp', kind: 'story', cap: 'סטורי' }],
-    text: `יום לפני תחילת הפעילות, ב-27.12, עולה בסטורי טיזר מסקרן. 👀
+    text: `יום לפני תחילת הפעילות, במוצאי שבת 26.12, עולה בסטורי טיזר מסקרן. 👀
 
 בסטורי יופיע גם סטיקר ספירה לאחור ⏳ שסופר עד 19:00 למחרת, כך שהגולשים יוכלו להפעיל תזכורת ולא לפספס את תחילת הפעילות.` },
-  { name: 'פעילות ראשונה', date: '28.12', wd: 'יום שני', kicker: 'פעילות ראשונה · משוואת הטעם', label: 'מלל נלווה לפוסט:',
+  { name: 'פעילות ראשונה', date: '27.12', wd: 'יום ראשון', kicker: 'פעילות ראשונה · משוואת הטעם', label: 'מלל נלווה לפוסט:',
     shots: [{ src: 'a/activity-1.webp', kind: 'feed', cap: 'פוסט' }],
     text: `רוצים לזכות במיני מקרר של קוקה-קולה?
 במשך 4 ימים יעלו לכאן חידות מגוונות, ואתם יכולים לזכות במיני מקרר שווה במיוחד 🥤
@@ -356,13 +356,19 @@ const CREATIVES = [
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
-✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית קוקה-קולה.` },
-  { name: 'פעילות שנייה', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות שנייה · פעילות בסטורי', label: 'מלל נלווה לפוסט:',
+✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית קוקה-קולה.
+
+*המיני מקרר כולל 24 יח׳ של פחיות שתייה קוקה-קולה / קולה זירו.
+*השתתפות בכפוף לתקנון בביו.` },
+  { name: 'פעילות שנייה', date: '28.12', wd: 'יום שני', kicker: 'פעילות שנייה · פעילות בסטורי', label: 'מלל נלווה לפוסט:',
     shots: [{ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'פוסט מזמין לסטורי' }],
     text: `כמה אתם באמת מכירים את עולמות הפיצה וקוקה-קולה? 🍕🥤
 השתתפו בחידון "טעם החיים" בסטורי שלנו ולחצו על התשובה הנכונה.
-הראשון שיענה נכונה על כל 5 השאלות יזכה במיני מקרר של קוקה-קולה 🥤` },
-  { name: 'חידון בסטורי', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות בסטורי · חידון 5 שאלות',
+הראשון שיענה נכונה על כל 5 השאלות יזכה במיני מקרר של קוקה-קולה מלא בפחיות קוקה-קולה 🥤
+
+*המיני מקרר כולל 24 יח׳ של פחיות שתייה קוקה-קולה / קולה זירו.
+*השתתפות בכפוף לתקנון בביו.` },
+  { name: 'חידון בסטורי', date: '28.12', wd: 'יום שני', kicker: 'פעילות בסטורי · חידון 5 שאלות',
     shots: [{ src: 'a/support-reminder.webp', kind: 'story', cap: 'תזכורת לחידה' }, { src: 'a/quiz-intro.webp', kind: 'story', cap: 'סטורי הסבר' }, { src: 'a/quiz-template.webp', kind: 'story', cap: 'טמפלייט לשאלות החידון' }],
     note: 'בכל סטורי נשאלת שאלה אחת עם 4 אופציות, ואחת מהן נכונה. הזוכה: הראשון שעונה נכונה על כל 5 השאלות.',
     flow: 'קודם עולה תזכורת לשעה 19:00, אחריה סטורי ההסבר, וכל שאלה עולה על הטמפלייט עם פיצ\'ר החידון של אינסטגרם.',
@@ -373,7 +379,7 @@ const CREATIVES = [
       { q: 'בכמה מ״ל קטנה הפחית החדשה לעומת פחית 330 מ״ל?', a: ['50', '70', '80', '100'] },
       { q: 'מחלקים 3 פיצות של 8 משולשים ו־8 פחיות קטנות בין 8 חברים. מה יקבל כל חבר?', a: ['2 משולשים ופחית', '3 משולשים ופחית', '4 משולשים ופחית', '3 משולשים ו־2 פחיות'] },
     ] },
-  { name: 'פעילות שלישית', date: '30.12', wd: 'יום רביעי', kicker: 'פעילות שלישית · המציאו את השילוב החדש', label: 'מלל נלווה לפוסט:',
+  { name: 'פעילות שלישית', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות שלישית · המציאו את השילוב החדש', label: 'מלל נלווה לפוסט:',
     note: 'המטרה: לתת לעוקבים להמציא פיצה חדשה שמשתלבת בדיוק עם הפחית החדשה של קוקה-קולה. התגובה עם הפיצה המקורית ביותר זוכה.',
     shots: [{ src: 'a/activity-3.webp', kind: 'feed', cap: 'פוסט' }],
     text: `המציאו את השילוב החדש 🍕🥤
@@ -385,8 +391,11 @@ const CREATIVES = [
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
 ✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית קוקה-קולה!
-✅ מגיבים לנו איך קוראים לפיצה שהמצאתם, מה יש עליה ולמה היא הולכת בדיוק עם הפחית החדשה של קוקה-קולה!` },
-  { name: 'פעילות רביעית', date: '31.12', wd: 'יום חמישי', kicker: 'פעילות רביעית · פיצוח הקוד למקרר', label: 'מלל נלווה לפוסט:',
+✅ מגיבים לנו איך קוראים לפיצה שהמצאתם, מה יש עליה ולמה היא הולכת בדיוק עם הפחית החדשה של קוקה-קולה!
+
+*המיני מקרר כולל 24 יח׳ של פחיות שתייה קוקה-קולה / קולה זירו.
+*השתתפות בכפוף לתקנון בביו.` },
+  { name: 'פעילות רביעית', date: '30.12', wd: 'יום רביעי', kicker: 'פעילות רביעית · פיצוח הקוד למקרר', label: 'מלל נלווה לפוסט:',
     note: 'בפעילות הגמר העוקבים צריכים לפתוח את המקרר באמצעות קוד. את הקוד הם מקבלים כשהם עונים נכונה על כל השאלות.',
     shots: [{ src: 'a/activity-4.webp', kind: 'feed', cap: 'פוסט' }],
     text: `הגענו לחידה האחרונה!
@@ -397,7 +406,10 @@ const CREATIVES = [
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
-✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית של קוקה-קולה!` },
+✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית של קוקה-קולה!
+
+*המיני מקרר כולל 24 יח׳ של פחיות שתייה קוקה-קולה / קולה זירו.
+*השתתפות בכפוף לתקנון בביו.` },
   { name: 'גרפיקות ליווי', date: 'גרפיקות ליווי', kicker: 'סטוריז ליווי לאורך ימי הפעילות',
     shots: [{ src: 'a/support-winner.webp', kind: 'story', cap: 'פרסום זוכה היום' }, { src: 'a/support-next.webp', kind: 'story', cap: 'הפעילות הבאה' }],
     text: `סטוריז שעולים לאורך ימי הפעילות:
@@ -407,21 +419,8 @@ const CREATIVES = [
 ⏳ ״הפעילות הבאה עולה ממש בקרוב״, עם סטיקר טיימר להפעלת התראה.` },
 ];
 
-const MEDIA = {
-  media: [
-    { k: '28.12', d: 'משוואת הטעם · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
-    { k: '29.12', d: 'חידון בטעם החיים · פוסט מזמין לסטורי', fb: 1250, ig: 1250, t: 2500 },
-    { k: '', d: 'סטורי תזכורת 19:00', fb: 375, ig: 375, t: 750, sub: 1 },
-    { k: '', d: 'סטורי הסבר', fb: 375, ig: 375, t: 750, sub: 1 },
-    { k: '', d: '5 סטוריז שאלות (200 ₪ לסטורי)', fb: 500, ig: 500, t: 1000, sub: 1 },
-    { k: '30.12', d: 'המציאו את השילוב החדש · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
-    { k: '31.12', d: 'פיצוח הקוד למקרר · פוסט פיד', fb: 2500, ig: 2500, t: 5000 },
-  ],
-};
-
 /* ================= render ================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = n => n == null ? '—' : '<bdi>' + n.toLocaleString('en-US') + '</bdi> ₪';
 const ICONS = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.4A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4L3 11l7 2 2 7z"/></svg><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
 function phone(s, cls = '') {
@@ -451,7 +450,7 @@ slides.push({ name: 'המהלך במבט אחד', html: `
     <p class="lead rv" style="--d:1">השקה משותפת לפחית החדשה, בעמודי הסושיאל של פיצה שמש.</p>
   </div>
   <div class="glance">
-    <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">28.12 עד 31.12, ועוד יום טיזר ב-27.12.</span></div>
+    <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">27.12 עד 30.12, ועוד טיזר ב-26.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
     <div class="stat rv" style="--d:4"><span class="n" data-count="5">5</span><span class="l">מיני מקררים</span><span class="s">מלאים בפחיות: 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</span></div>
     <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span><span class="l">תקציב הפעילות</span><span class="s">קידום החידות במדיה, כולל דיוור וואטסאפ ל-<bdi>60,000</bdi> חברי מועדון.</span></div>
@@ -472,16 +471,16 @@ slides.push({ name: 'מטרות', html: `
 // 4 timeline
 const WA = '<span class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>+ דיוור וואטסאפ למועדון</span>';
 const TL = [
-  { d: '27.12', wd: 'ראשון', h: 'טיזר', ty: 'סטורי עם ספירה לאחור', img: 'a/teaser.webp', tz: 1 },
-  { d: '28.12', wd: 'שני', h: 'משוואת הטעם', ty: 'פוסט פיד', img: 'a/activity-1.webp', wa: 1 },
-  { d: '29.12', wd: 'שלישי', h: 'חידון בטעם החיים', ty: 'פוסט מזמין + 5 שאלות בסטורי', img: 'a/activity-2-post.webp', wa: 1 },
-  { d: '30.12', wd: 'רביעי', h: 'המציאו את השילוב החדש', ty: 'פוסט פיד', img: 'a/activity-3.webp', wa: 1 },
-  { d: '31.12', wd: 'חמישי', h: 'פיצוח הקוד למקרר', ty: 'פוסט פיד', img: 'a/activity-4.webp', wa: 1 },
+  { d: '26.12', wd: 'מוצאי שבת', h: 'טיזר', ty: 'סטורי עם ספירה לאחור', img: 'a/teaser.webp', tz: 1 },
+  { d: '27.12', wd: 'יום ראשון', h: 'משוואת הטעם', ty: 'פוסט פיד', img: 'a/activity-1.webp', wa: 1 },
+  { d: '28.12', wd: 'יום שני', h: 'חידון בטעם החיים', ty: 'פוסט מזמין + 5 שאלות בסטורי', img: 'a/activity-2-post.webp', wa: 1 },
+  { d: '29.12', wd: 'יום שלישי', h: 'המציאו את השילוב החדש', ty: 'פוסט פיד', img: 'a/activity-3.webp', wa: 1 },
+  { d: '30.12', wd: 'יום רביעי', h: 'פיצוח הקוד למקרר', ty: 'פוסט פיד', img: 'a/activity-4.webp', wa: 1 },
 ];
 slides.push({ name: 'לוח הזמנים', html: `
 <div class="inner">
-  <div class="shead rv" style="--d:0"><p class="kicker">לוח הזמנים</p><h2 class="title"><bdi>27.12</bdi> עד <bdi>31.12</bdi>.</h2></div>
-  <ol class="tl">${TL.map((t, i) => `<li class="${t.tz ? 'tz' : ''}" data-step="${i + 1}"><span class="dt"><bdi>${t.d}</bdi></span><span class="wd">יום ${t.wd}</span><h3>${t.h}</h3><div class="th zoomable"><img src="${t.img}" alt="${esc(t.h)}" width="1080" height="${/teaser|support|quiz/.test(t.img) ? 1920 : 1350}"></div><span class="ty">${t.ty}${t.wa ? WA : ''}</span></li>`).join('')}</ol>
+  <div class="shead rv" style="--d:0"><p class="kicker">לוח הזמנים</p><h2 class="title"><bdi>26.12</bdi> עד <bdi>30.12</bdi>.</h2></div>
+  <ol class="tl">${TL.map((t, i) => `<li class="${t.tz ? 'tz' : ''}" data-step="${i + 1}"><span class="dt"><bdi>${t.d}</bdi></span><span class="wd">${t.wd}</span><h3>${t.h}</h3><div class="th zoomable"><img src="${t.img}" alt="${esc(t.h)}" width="1080" height="${/teaser|support|quiz/.test(t.img) ? 1920 : 1350}"></div><span class="ty">${t.ty}${t.wa ? WA : ''}</span></li>`).join('')}</ol>
   <div class="alongs rv" style="--d:2"><p class="along wa-row"><b>דיוור וואטסאפ:</b> 4 פעימות, אחת בכל יום חידה, למועדון הלקוחות (<bdi>60,000</bdi>&nbsp;חברים).</p><p class="along"><b>לאורך כל הימים:</b> סטוריז ליווי עם הזוכה של היום ותזכורת לפעילות הבאה.</p></div>
 </div>` });
 
@@ -515,27 +514,6 @@ CREATIVES.forEach(c => {
   <div class="phones n${n}">${c.shots.map(s => `<figure>${phone(s)}<figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>
 </div>` });
 });
-
-// media
-const rowsHTML = (list, max) => list.map(r => `<tr class="${r.sub ? 'sub' : ''}"><td class="k">${r.k ? (r.k.includes('<') ? r.k : '<bdi>' + r.k + '</bdi>') : ''}</td><td>${r.d}</td><td class="v">${fmt(r.fb)}</td><td class="v">${fmt(r.ig)}</td><td class="v">${fmt(r.t)}</td></tr>`).join('');
-slides.push({ name: 'פריסת מדיה', html: `
-<div class="inner media" style="gap:clamp(12px,2vh,24px)">
-  <div class="media-top">
-    <div class="shead rv" style="--d:0"><p class="kicker">פריסת מדיה</p><h2 class="title">סה״כ תקציב הפעילות.</h2></div>
-    <div class="total rv" style="--d:1"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span></div>
-  </div>
-  <div class="split rv" style="--d:2"><div class="a"><span>קידום החידות במדיה</span><span><bdi>20,000</bdi> ₪</span></div><div class="b"><span>דיוור וואטסאפ · <bdi>60,000</bdi> חברי מועדון</span><span>כלול</span></div></div>
-  <div class="sheet rv" style="--d:3"><table>
-    <thead><tr><th>יום</th><th>פריט</th><th class="v">פייסבוק</th><th class="v">אינסטגרם</th><th class="v">סה״כ</th></tr></thead>
-    <tbody>
-      <tr class="grp"><td colspan="4">קידום החידות במדיה</td><td class="v">${fmt(20000)}</td></tr>
-      ${rowsHTML(MEDIA.media, 20000)}
-      <tr class="grp"><td colspan="4">דיוור וואטסאפ לרשימת התפוצה</td><td class="v">כלול</td></tr>
-      <tr><td class="k"><bdi>28.12–31.12</bdi></td><td>4 פעימות דיוור, אחת לכל יום חידה · מועדון הלקוחות, <bdi>60,000</bdi> חברים</td><td class="v">—</td><td class="v">—</td><td class="v">כלול</td></tr>
-      <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="v">${fmt(20000)}</td></tr>
-    </tbody></table></div>
-  <div class="mnotes rv" style="--d:4"><p><b>פיצה שמש יקבלו מקוקה-קולה 5 מיני מקררים מלאים בפחיות:</b> 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
-</div>` });
 
 // close
 slides.push({ name: 'השורה התחתונה', brand: false, html: `
