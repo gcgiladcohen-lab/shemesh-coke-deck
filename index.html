@@ -300,6 +300,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
   .phones .cv-card.story,.phones.n2 .cv-card,.phones.n3 .cv-card{--w:calc((100svh - 150px)*.5625)}
   .phones.n3 .cv-card{--w:min(26vw,calc((100svh - 150px)*.5625))}
 }
+@media (min-width:861px) and (min-aspect-ratio:3/2){.copy:not(.qs){font-size:clamp(.82rem,min(1.05vw,1.85vh),1.4rem);line-height:1.42;padding-block:clamp(12px,1.9vh,24px)}}
 @media (min-width:861px){.copy.qs{font-size:clamp(.82rem,min(1vw,1.75vh),1.1rem);line-height:1.38}.copy.qs ol{gap:4px}}
 </style>
 </head>
@@ -355,7 +356,7 @@ const CREATIVES = [
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
-✅ מתייגים חבר שתרצו להיפגש איתו לפיצה וקולה` },
+✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית קוקה-קולה.` },
   { name: 'פעילות שנייה', date: '29.12', wd: 'יום שלישי', kicker: 'פעילות שנייה · פעילות בסטורי', label: 'מלל נלווה לפוסט:',
     shots: [{ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'פוסט מזמין לסטורי' }],
     text: `כמה אתם באמת מכירים את עולמות הפיצה וקוקה-קולה? 🍕🥤
@@ -383,20 +384,20 @@ const CREATIVES = [
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
-✅ מתייגים חבר שתרצו להיפגש איתו לפיצה וקולה
+✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית קוקה-קולה!
 ✅ מגיבים לנו איך קוראים לפיצה שהמצאתם, מה יש עליה ולמה היא הולכת בדיוק עם הפחית החדשה של קוקה-קולה!` },
   { name: 'פעילות רביעית', date: '31.12', wd: 'יום חמישי', kicker: 'פעילות רביעית · פיצוח הקוד למקרר', label: 'מלל נלווה לפוסט:',
-    note: 'בפעילות האחרונה העוקבים צריכים לפתוח את המקרר באמצעות קוד. את הקוד הם מקבלים כשהם עונים נכון על כל השאלות.',
+    note: 'בפעילות הגמר העוקבים צריכים לפתוח את המקרר באמצעות קוד. את הקוד הם מקבלים כשהם עונים נכונה על כל השאלות.',
     shots: [{ src: 'a/activity-4.webp', kind: 'feed', cap: 'פוסט' }],
     text: `הגענו לחידה האחרונה!
-מי מכם שיצליח לפצח את הקוד למיני המקרר יוכל לזכות בו 🎉
+מי מכם שיצליח לפצח את הקוד למיני המקרר של קוקה-קולה יוכל לזכות בו 🎉
 ארבע שאלות אמריקאיות, ארבע ספרות שמשתלבות לקוד ופותחות את המנעול 🥤
 פצחו את הקוד, כתבו לנו בתגובות מה התשובה הנכונה ולמה הכי מגיע לכם לזכות, והתגובה הנכונה והכי מרגשת תזכה!
 
 איך משתתפים?
 ✅ עוקבים אחרי פיצה שמש
 ✅ עושים לייק על הפוסט
-✅ מתייגים חבר שתרצו להיפגש איתו לפיצה וקולה` },
+✅ מתייגים חבר שתרצו להיפגש איתו לפיצה ופחית של קוקה-קולה!` },
   { name: 'גרפיקות ליווי', date: 'גרפיקות ליווי', kicker: 'סטוריז ליווי לאורך ימי הפעילות',
     shots: [{ src: 'a/support-winner.webp', kind: 'story', cap: 'פרסום זוכה היום' }, { src: 'a/support-next.webp', kind: 'story', cap: 'הפעילות הבאה' }],
     text: `סטוריז שעולים לאורך ימי הפעילות:
@@ -452,7 +453,7 @@ slides.push({ name: 'המהלך במבט אחד', html: `
   <div class="glance">
     <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">28.12 עד 31.12, ועוד יום טיזר ב-27.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
-    <div class="stat rv" style="--d:4"><span class="n" data-count="7">7</span><span class="l">מיני מקררים</span><span class="s">4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</span></div>
+    <div class="stat rv" style="--d:4"><span class="n" data-count="5">5</span><span class="l">מיני מקררים</span><span class="s">מלאים בפחיות: 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</span></div>
     <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span><span class="l">תקציב הפעילות</span><span class="s">קידום החידות במדיה, כולל דיוור וואטסאפ ל-<bdi>60,000</bdi> חברי מועדון.</span></div>
   </div>
 </div>` });
@@ -491,7 +492,7 @@ slides.push({ name: 'הפרס', html: `
     <div class="shead" style="gap:clamp(16px,3vh,32px)">
       <p class="kicker rv" style="--d:0">הפרס הגדול</p>
       <h2 class="title rv" style="--d:1">מיני מקרר ממותג של קוקה-קולה.</h2>
-      <div class="big7 rv" style="--d:3"><span class="n" data-count="7">7</span><p class="body">מיני מקררים מקוקה-קולה נדרשים לפעילות: 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</p></div>
+      <div class="big7 rv" style="--d:3"><span class="n" data-count="5">5</span><p class="body">מיני מקררים מלאים בפחיות שפיצה שמש יקבלו מקוקה-קולה: 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</p></div>
     </div>
     <div class="fridge rv" style="--d:1">${phone({ src: 'a/activity-2-post.webp', kind: 'feed', cap: 'מיני מקרר ממותג של קוקה-קולה' })}</div>
   </div>
@@ -533,7 +534,7 @@ slides.push({ name: 'פריסת מדיה', html: `
       <tr><td class="k"><bdi>28.12–31.12</bdi></td><td>4 פעימות דיוור, אחת לכל יום חידה · מועדון הלקוחות, <bdi>60,000</bdi> חברים</td><td class="v">—</td><td class="v">—</td><td class="v">כלול</td></tr>
       <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="v">${fmt(20000)}</td></tr>
     </tbody></table></div>
-  <div class="mnotes rv" style="--d:4"><p><b>לפעילות נדרשים 7 מיני מקררים מקוקה-קולה מלאים בפחיות:</b> 4 לזוכים, ו-3 לחיזוק הפעילויות בסניפים .</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
+  <div class="mnotes rv" style="--d:4"><p><b>פיצה שמש יקבלו מקוקה-קולה 5 מיני מקררים מלאים בפחיות:</b> 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</p><p>* עלויות המדיה בדצמבר גבוהות מהרגיל בגלל עומס הקמפיינים של סוף השנה, ולכן תקציב הפעילות חייב להיות בהתאם.</p></div>
 </div>` });
 
 // close
@@ -548,6 +549,8 @@ slides.push({ name: 'השורה התחתונה', brand: false, html: `
 const $ = id => document.getElementById(id);
 const deck = $('deck'), stage = $('stage'), prog = $('prog'), counter = $('counter'), ov = $('overview');
 stage.innerHTML = slides.map(s => `<section class="slide" aria-label="${esc(s.name)}">${s.html}</section>`).join('');
+// keep "קוקה-קולה" on one line in running text
+stage.querySelectorAll('.copy,.body,.mnotes p').forEach(el => { el.innerHTML = el.innerHTML.replace(/קוקה-קולה[!.,?:]?/g, '<span class="nw">$&</span>'); });
 const els = [...stage.querySelectorAll('.slide')];
 const N = els.length;
 
