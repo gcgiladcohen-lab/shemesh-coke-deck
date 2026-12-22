@@ -101,7 +101,7 @@ bdi{unicode-bidi:isolate}
 @keyframes rise{from{opacity:0;translate:0 12%}to{opacity:1;translate:0 0}}
 
 /* ---------- glance ---------- */
-.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
 .stat{position:relative;padding:clamp(18px,3vh,34px) clamp(16px,1.8vw,30px);border-radius:24px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px var(--faint);display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .stat .n{white-space:nowrap;font-weight:900;font-size:clamp(3rem,min(5.6vw,10vh),6.4rem);line-height:.9;font-variant-numeric:tabular-nums}
 .stat .n small{font-size:.45em;font-weight:700;margin-inline-start:.12em}
@@ -235,7 +235,7 @@ html.shot *,html.shot *::before,html.shot *::after{transition:none!important;ani
 
 /* ---------- narrow ---------- */
 @media (max-width:1100px){
-  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}.glance .stat:last-child{grid-column:1/-1}
   .tl::before{display:none}
 }
 @media (max-width:860px){
@@ -453,7 +453,6 @@ slides.push({ name: 'המהלך במבט אחד', html: `
     <div class="stat rv" style="--d:2"><span class="n" data-count="4">4</span><span class="l">ימי פעילות</span><span class="s">27.12 עד 30.12, ועוד טיזר ב-26.12.</span></div>
     <div class="stat rv" style="--d:3"><span class="n" data-count="4">4</span><span class="l">אתגרים שונים</span><span class="s">משוואה, חידון בסטורי, המצאת פיצה ופיצוח קוד.</span></div>
     <div class="stat rv" style="--d:4"><span class="n" data-count="5">5</span><span class="l">מיני מקררים</span><span class="s">מלאים בפחיות: 4 לזוכים, ואחד לחיזוק הפעילות בסניפים.</span></div>
-    <div class="stat hot rv" style="--d:5"><span class="n"><span data-count="20000">20,000</span> <small>₪</small></span><span class="l">תקציב הפעילות</span><span class="s">קידום החידות במדיה, כולל דיוור וואטסאפ ל-<bdi>60,000</bdi> חברי מועדון.</span></div>
   </div>
 </div>` });
 
